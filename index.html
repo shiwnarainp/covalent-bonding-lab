@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Covalent Bonding Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;900&family=Red+Hat+Text:wght@400;500;700&family=Red+Hat+Mono:wght@500;700&display=swap">
+<style>
+/* Covalent Bonding Lab: module rail on top; each station pairs an interactive model (left) with tasks (right), stacking on narrow screens. Dark navy palette on bare :root; light via prefers-color-scheme (Auto) or data-theme="light"; header toggle cycles Auto/Light/Dark. Particle colors: protons red, neutrons blue, electrons grey. Atom status rings: green = complete outer shell, amber dashed = needs more shared pairs, red = too many shared pairs (always with a text label). */
+:root{
+  color-scheme:dark;
+  --bg:#0b1020; --bg2:#10172b; --panel:#141c33; --panel2:#1a2440; --ink:#e9edf8; --muted:#9ba6c4; --line:#2a3657;
+  --accent:#7cc4ff; --accent-ink:#04182b; --glow:rgba(124,196,255,.22);
+  --pro:#ff5a5f; --neu:#4f8dff; --ele:#c9d1dd;
+  --cat:#ffb547; --cat-soft:rgba(255,181,71,.16); --an:#c4a3ff; --an-soft:rgba(196,163,255,.16);
+  --ok:#5fdc8f; --ok-soft:#12321f; --no:#ff7b7b; --no-soft:#3b1b20; --warn-soft:#3a2e12;
+  --bg-glow:#1d2a55; --stage-hi:#1a2446; --bulb:#ffe066;
+  --particle-edge:#0b1020; --shadow:rgba(0,0,0,.4);
+  --display:"Red Hat Display",ui-sans-serif,system-ui,sans-serif;
+  --body:"Red Hat Text",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Red Hat Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --r:12px;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:#f1f3f9; --bg2:#f7f8fc; --panel:#ffffff; --panel2:#eef1f8; --ink:#141a2e; --muted:#4d5672; --line:#cfd5e6;
+    --accent:#1f5fb4; --accent-ink:#ffffff; --glow:rgba(31,95,180,.16);
+    --pro:#d42a3c; --neu:#1d5fd8; --ele:#5b6475;
+    --cat:#a35a00; --cat-soft:rgba(163,90,0,.1); --an:#6a3fc8; --an-soft:rgba(106,63,200,.1);
+    --ok:#12733f; --ok-soft:#dcf2e4; --no:#bd2537; --no-soft:#fbe4e7; --warn-soft:#fbefcf;
+    --bg-glow:#dfe6fb; --stage-hi:#ffffff; --bulb:#e0a800;
+    --particle-edge:#ffffff; --shadow:rgba(20,26,46,.16);
+    color-scheme:light;
+  }
+}
+:root[data-theme="light"]{
+  --bg:#f1f3f9; --bg2:#f7f8fc; --panel:#ffffff; --panel2:#eef1f8; --ink:#141a2e; --muted:#4d5672; --line:#cfd5e6;
+  --accent:#1f5fb4; --accent-ink:#ffffff; --glow:rgba(31,95,180,.16);
+  --pro:#d42a3c; --neu:#1d5fd8; --ele:#5b6475;
+  --cat:#a35a00; --cat-soft:rgba(163,90,0,.1); --an:#6a3fc8; --an-soft:rgba(106,63,200,.1);
+  --ok:#12733f; --ok-soft:#dcf2e4; --no:#bd2537; --no-soft:#fbe4e7; --warn-soft:#fbefcf;
+  --bg-glow:#dfe6fb; --stage-hi:#ffffff; --bulb:#e0a800;
+  --particle-edge:#ffffff; --shadow:rgba(20,26,46,.16);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:radial-gradient(900px 500px at 80% -10%,var(--bg-glow) 0%,transparent 60%),var(--bg);background-color:var(--bg);background-repeat:no-repeat;color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.55;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 56px}
+.wrap{max-width:1160px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,4.4vw,3rem);font-weight:900;letter-spacing:-.02em}
+h2{font-size:1.55rem;font-weight:900}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.muted{color:var(--muted)} .small{font-size:.88rem}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:700;padding:8px 14px;border-radius:9px;cursor:pointer;line-height:1.2}
+.btn:hover{box-shadow:0 0 0 4px var(--glow)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--accent)}
+.btn.ghost[aria-pressed="true"]{border-color:var(--accent);background:var(--glow)}
+.btn.sm{padding:5px 10px;font-size:.86rem}
+.btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.stack{display:grid;gap:14px}
+select,input[type=text],input:not([type]){background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:7px 10px;min-width:0}
+input[type=text],input:not([type]){font-family:var(--mono);font-size:1rem;width:100%}
+input.ok{border-color:var(--ok);background:var(--ok-soft);color:var(--ok);font-weight:700}
+input.no{border-color:var(--no);background:var(--no-soft)}
+input:disabled{opacity:1}
+input[type=range]{accent-color:var(--accent);width:100%}
+textarea{width:100%;min-height:150px;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:10px;font-family:var(--mono);font-size:.84rem;color:var(--ink)}
+.top{padding-block:24px 4px}
+.top .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+.top .sub{color:var(--muted);max-width:60ch}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.goals{margin-top:16px;border:1px solid var(--line);background:var(--panel);border-radius:var(--r);padding:10px 16px}
+.goals summary{cursor:pointer;font-weight:700}
+.goals .g{display:grid;gap:10px;margin-top:10px;max-width:80ch}
+.goals ol{margin:4px 0 0;padding-left:22px}
+.rail{display:flex;gap:6px;overflow-x:auto;margin-top:16px;padding-bottom:4px}
+.rail button{flex:none;display:grid;gap:1px;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 12px;cursor:pointer;min-width:118px}
+.rail .n{font-family:var(--mono);font-size:.7rem;color:var(--muted)} .rail .t{font-weight:700;font-size:.92rem}
+.rail button[aria-current="true"]{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+.rail button.done .n{color:var(--ok)}
+.progress{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.progress .bar{flex:1 1 220px;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.progress .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--ok))}
+.progress .lbl{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+main section{display:grid;gap:18px;margin-top:22px}
+.shead{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:flex-start}
+.shead .t{display:grid;gap:6px;max-width:74ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:12px;align-content:start;min-width:0}
+.card.alt{background:var(--panel2)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.wide{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px}
+@media (max-width:880px){.grid2,.wide{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.grid3{grid-template-columns:minmax(0,1fr)}}
+.note{border-left:4px solid var(--accent);background:var(--bg2);padding:10px 14px;border-radius:0 8px 8px 0}
+.note.mis{border-left-color:var(--no)} .note.ok{border-left-color:var(--ok)}
+.brief{border:1px solid var(--accent);background:linear-gradient(135deg,var(--glow),transparent 70%);border-radius:var(--r);padding:14px 18px;display:grid;gap:6px}
+.keyidea{border:1px dashed var(--accent);border-radius:8px;padding:8px 12px;font-size:.94rem}
+.fb{min-height:1.4em;font-weight:700}
+.fb.ok{color:var(--ok)} .fb.no{color:var(--no)}
+.hint{background:var(--warn-soft);padding:8px 12px;border-radius:8px}
+.badge{display:inline-block;font-family:var(--mono);font-size:.74rem;padding:2px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.badge.ok{background:var(--ok-soft);color:var(--ok);border-color:transparent} .badge.no{background:var(--no-soft);color:var(--no);border-color:transparent}
+.starter{font-size:.88rem;color:var(--muted);font-style:italic}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:center}
+thead th{background:var(--panel2)}
+td input{max-width:120px;margin:auto}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.86rem}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:5px}
+.dot.p{background:var(--pro)} .dot.n{background:var(--neu)} .dot.e{background:var(--ele)}
+.caption{font-size:.83rem;color:var(--muted)}
+.stage{background:radial-gradient(circle at 50% 46%,var(--stage-hi),var(--bg2) 72%);border:1px solid var(--line);border-radius:var(--r);padding:6px;min-width:0}
+svg text{font-family:var(--mono),monospace}
+.fields .fld{align-content:end}
+.readout{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.ro{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:grid;gap:2px}
+.ro span{font-size:.76rem;color:var(--muted)} .ro b{font-family:var(--mono);font-size:1.15rem}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.fld{display:grid;gap:4px;font-size:.84rem;color:var(--muted);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:5px 10px;cursor:pointer;font-weight:700;font-size:.88rem}
+.chips button[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+fieldset.mc{border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;display:grid;gap:6px;margin:0;min-width:0}
+fieldset.mc legend{font-weight:700;padding:0 6px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:6px 8px;border-radius:8px;cursor:pointer}
+.opt:hover{background:var(--panel2)}
+.opt input{margin-top:5px;accent-color:var(--accent);flex:none}
+.big{font-family:var(--mono);font-size:1.6rem;font-weight:700}
+.eq{font-family:var(--mono);font-size:1.02rem}
+.term{border:0;background:none;padding:0;color:var(--accent);text-decoration:underline dotted;cursor:help;font:inherit}
+.tip{position:absolute;z-index:30;max-width:280px;background:var(--panel2);border:1px solid var(--accent);border-radius:8px;padding:8px 10px;font-size:.88rem;box-shadow:0 10px 30px var(--shadow)}
+.mini{display:grid;gap:6px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px;max-width:320px}
+.fq{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:14px 16px;display:grid;gap:10px;min-width:0}
+.fq.ok{border-color:var(--ok)} .fq.no{border-color:var(--no)}
+.fq .qh{display:flex;gap:10px;justify-content:space-between;align-items:baseline;flex-wrap:wrap}
+.fq .qn{font-family:var(--mono);color:var(--accent);font-weight:700}
+.fq .exp{background:var(--no-soft);border-radius:8px;padding:8px 12px;font-size:.92rem}
+.scoreline{font-family:var(--display);font-size:2.2rem;font-weight:900}
+.qchips{display:flex;flex-wrap:wrap;gap:6px}
+.qchips button{width:40px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);cursor:pointer;font-family:var(--mono);font-weight:700}
+.qchips button.ok{color:var(--ok);border-color:var(--ok)} .qchips button.no{color:var(--no);border-color:var(--no)}
+.swatch{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:5px}
+.ptable{display:grid;grid-template-columns:repeat(8,minmax(38px,1fr));gap:5px;max-width:540px}
+.ptable .gh{font-family:var(--mono);font-size:.68rem;color:var(--muted);text-align:center;align-self:end}
+.elb{border:1px solid var(--line);border-top-width:5px;background:var(--panel2);border-radius:8px;padding:3px 2px;display:grid;justify-items:center;cursor:pointer;min-height:50px;line-height:1.1}
+.elb .z{font-family:var(--mono);font-size:.62rem;color:var(--muted)} .elb .s{font-family:var(--display);font-weight:900;font-size:1.05rem}
+.elb.metal{border-top-color:var(--cat)} .elb.nonmetal{border-top-color:var(--an)} .elb.noble{border-top-color:var(--muted)} .elb.metalloid{border-top-color:var(--ok)}
+.elb[aria-pressed="true"]{outline:3px solid var(--accent);outline-offset:1px}
+.elb.seen .z::after{content:" •";color:var(--accent)}
+.gap{visibility:hidden}
+.keyrow{display:flex;flex-wrap:wrap;gap:12px;font-size:.82rem;color:var(--muted)}
+.keyrow i{display:inline-block;width:14px;height:5px;border-radius:2px;margin-right:5px;vertical-align:2px}
+svg.atom{width:100%;max-width:330px;height:auto;display:block;margin:auto}
+svg.lewis{width:150px;height:auto;display:block}
+svg.big{width:100%;height:auto;display:block;touch-action:none;user-select:none}
+svg.big .mv{cursor:grab}
+svg.big .mv:focus{outline:none} svg.big .mv:focus circle,svg.big .tgt:focus .ring{stroke:var(--accent);stroke-width:4}
+svg.big .tgt{cursor:pointer} svg.big .tgt:focus{outline:none}
+.sel circle{stroke:var(--accent)!important;stroke-width:4!important}
+.bank{display:flex;flex-wrap:wrap;gap:8px}
+.ion{display:inline-grid;place-items:center;min-width:58px;height:58px;padding:0 6px;border-radius:30px;font-family:var(--mono);font-weight:700;font-size:1.02rem;border:3px solid;background:var(--panel2);color:var(--ink);cursor:grab;line-height:1}
+.ion small{display:block;font-size:.62rem;font-weight:500;color:var(--muted);margin-top:2px}
+.ion.cat{border-color:var(--cat);background:var(--cat-soft)} .ion.an{border-color:var(--an);background:var(--an-soft)}
+.ion[aria-pressed="true"]{box-shadow:0 0 0 4px var(--glow)}
+.ion.sm{min-width:44px;height:44px;font-size:.86rem;cursor:default}
+.zone{border:2px dashed var(--line);border-radius:12px;min-height:120px;padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;align-items:center}
+.zone.over{border-color:var(--accent);background:var(--glow)}
+.zone .ph{color:var(--muted);font-size:.9rem}
+.counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.counter{display:flex;align-items:center;gap:10px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.counter .cb{width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);font-weight:900;font-size:1.1rem;cursor:pointer}
+.counter .cb:disabled{opacity:.4;cursor:not-allowed}
+.counter b{font-family:var(--mono);font-size:1.4rem;min-width:1.4em;text-align:center}
+.netbox{display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.net{font-family:var(--display);font-size:2.3rem;font-weight:900;line-height:1}
+.net.zero{color:var(--ok)} .net.off{color:var(--no)}
+.steps4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;font-size:.84rem}
+.steps4 span{border:1px solid var(--line);border-radius:8px;padding:4px 8px;color:var(--muted)}
+.steps4 span.ok{border-color:var(--ok);color:var(--ok)}
+.tchips{display:flex;flex-wrap:wrap;gap:6px}
+.tchips button{border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:4px 9px;cursor:pointer;font-family:var(--mono);font-weight:700;font-size:.84rem}
+.tchips button[aria-current="true"]{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+.tchips button.ok{color:var(--ok);border-color:var(--ok)}
+.condgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.condgrid{grid-template-columns:minmax(0,1fr)}}
+.cond{border:1px solid var(--line);background:var(--panel2);border-radius:var(--r);padding:12px;display:grid;gap:8px;align-content:start}
+.cond.ok{border-color:var(--ok)} .cond.no{border-color:var(--no)}
+.cond svg{width:100%;height:auto;display:block}
+@keyframes drift{0%{transform:translate(0,0)}33%{transform:translate(7px,-5px)}66%{transform:translate(-6px,4px)}100%{transform:translate(4px,6px)}}
+.mob{animation:drift 2.2s ease-in-out infinite alternate;transform-box:fill-box}
+.shiftg{transition:transform .9s ease}
+.glosspanel{margin-top:14px;border:1px solid var(--line);background:var(--panel);border-radius:var(--r);padding:14px 16px;display:grid;gap:10px}
+.glossterms{display:flex;flex-wrap:wrap;gap:6px}
+.glossterms button{border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:4px 10px;cursor:pointer;font-weight:700;font-size:.86rem}
+.glossterms button[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+.glossdef{display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:var(--bg2);border-radius:10px;padding:10px 14px}
+.m2t th,.m2t td{padding:4px 5px;font-size:.88rem}
+.m2t td input{max-width:58px;padding:5px 6px}
+.m2t select{padding:5px 4px}
+.fq>.btn,.fq>div>.btn{justify-self:start}
+.formula{font-family:var(--mono);font-size:1.5rem;font-weight:700}
+body.still *{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.mbank{display:flex;flex-wrap:wrap;gap:8px}
+.mbank button{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;border:2px solid var(--line);background:var(--panel2);cursor:grab;font-family:var(--display);font-weight:900;font-size:1.2rem;line-height:1}
+.mbank button small{font-family:var(--mono);font-size:.6rem;font-weight:500;color:var(--muted)}
+.mbank button:hover{border-color:var(--accent)}
+svg.big .atm{cursor:grab} svg.big .bh{cursor:pointer}
+svg.big .atm:focus,svg.big .bh:focus{outline:none} svg.big .atm:focus .fr,svg.big .bh:focus .fr{stroke:var(--accent);stroke-width:3}
+.alist{display:grid;gap:4px;font-size:.88rem}
+.alist div{display:flex;gap:8px;align-items:center;padding:4px 8px;border-radius:8px;background:var(--bg2)}
+.alist .ok{color:var(--ok)} .alist .under{color:var(--cat)} .alist .over{color:var(--no)}
+.sortrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:6px 8px;border-radius:8px;background:var(--bg2)}
+.sortrow.ok{outline:2px solid var(--ok)} .sortrow.no{outline:2px solid var(--no)}
+.mpbar{display:grid;grid-template-columns:150px 1fr 90px;gap:8px;align-items:center;font-size:.88rem}
+.mpbar .tr{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.mpbar .tr i{display:block;height:100%;border-radius:7px}
+.optsvg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.optsvg label{border:1px solid var(--line);border-radius:10px;padding:6px;display:grid;gap:4px;justify-items:center;cursor:pointer;background:var(--panel2)}
+.optsvg label:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+.optsvg svg{width:100%;max-width:170px;height:auto}
+</style>
+
+
+<header class="top"><div class="wrap">
+  <div class="stack" style="gap:6px"><p class="eyebrow">Regents Chemistry · Chemical bonding · Interactive lab</p><h1>Covalent Bonding Lab</h1>
+    <p class="sub">Share electrons and build molecules.</p></div>
+  <div class="tools">
+    <label class="small muted" for="modeSel">Class length</label><select id="modeSel"><option value="30">30 min (streamlined)</option><option value="45">45 min (full + extension)</option></select>
+    <label class="small muted" for="lvlSel">Level</label><select id="lvlSel"><option value="1">Beginning</option><option value="2">Developing</option><option value="3">Approaching</option><option value="4">Proficient</option></select>
+    <button class="btn ghost sm" id="glossBtn" aria-expanded="false">Glossary</button>
+    <button class="btn ghost sm" id="readBtn">Read aloud</button>
+    <button class="btn ghost sm" id="motionBtn" aria-pressed="false">Reduce motion: off</button>
+    <button class="btn ghost sm" id="themeBtn" type="button" aria-label="Color theme: Auto (follows system setting). Activate to switch to Light.">Theme: Auto</button>
+  </div>
+</div></header>
+<main class="wrap">
+  <details class="goals"><summary>Learning goals</summary><div class="g">
+    <p><b>Essential question:</b> How does the sharing of electrons between atoms lead to the formation of covalent bonds and molecules?</p>
+    <p><b>Today I will</b> investigate how atoms share electrons to form covalent bonds and build molecules. <b>So I can</b> explain covalent bonding, draw Lewis structures, and identify the formulas and properties of covalent compounds.</p>
+    <div><b>I am successful when I can:</b><ol><li>Identify valence electrons in nonmetal atoms.</li><li>Explain why nonmetals commonly share electrons.</li><li>Define a covalent bond as a shared pair of electrons.</li><li>Distinguish between single, double, and triple covalent bonds.</li><li>Build simple molecules using shared electrons.</li><li>Draw Lewis dot structures for common molecules.</li><li>Determine the number of bonds an atom can form from its valence electrons.</li><li>Distinguish between a molecule and a compound.</li><li>Explain basic properties of covalent substances.</li><li>Compare covalent bonding with ionic bonding.</li></ol></div>
+    <p class="small muted">NYSSLS HS-PS1-1, HS-PS1-2 · Practices: developing and using models, constructing explanations.</p></div></details>
+  <div class="glosspanel" id="gloss" hidden></div>
+  <nav class="rail" id="rail" aria-label="Modules"></nav>
+  <div class="progress" id="progress"></div>
+  <div id="views"></div>
+</main>
+
+<script>
+(function(){
+"use strict";
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),f1=x=>x.toFixed(1),lerp=(a,b,k)=>a+(b-a)*k,ease=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+function sshuf(n,seed){let s=[...String(seed)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){s=(Math.imul(s,1103515245)+12345)>>>0;const j=(s>>>8)%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+const SUPD={0:'⁰',1:'¹',2:'²',3:'³',4:'⁴',5:'⁵',6:'⁶',7:'⁷',8:'⁸',9:'⁹'},SUBD='₀₁₂₃₄₅₆₇₈₉';
+const sup=q=>q===0?'':(Math.abs(q)===1?'':SUPD[Math.abs(q)])+(q>0?'⁺':'⁻');
+const toSub=s=>String(s).replace(/\d/g,d=>SUBD[d]);
+const fromSub=s=>String(s).replace(/[₀-₉]/g,c=>String(SUBD.indexOf(c))).replace(/\s+/g,'');
+const chg=q=>(q>0?'+':'−')+Math.abs(q);
+
+
+/* ---------- state ---------- */
+const KEY='covalent-bonding-lab-v1';
+const DEF=()=>({v:1,view:'m1',mode:45,level:2,still:false,
+ m1:{sel:'O',seen:{},q:{}},
+ m2:{tab:'H',bonded:{},q:{}},
+ m3:{ti:0,mols:{},done:{},q:{},view:'dots'},
+ m4:{ti:0,mol:{atoms:[],bonds:{}},sel:null,view:'lewis',done:{}},
+ m5:{p:{},rev:{},sort:{},sortChk:false,q:null},
+ m6:{a:{},sub:false,res:null,first:null,hint:{}},
+ mx:{sel:'H2',seen:{},q:{}},
+ name:''});
+function load(){const d=DEF();try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.v===1)for(const k in d){if(s[k]!==undefined)d[k]=(d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k]))?Object.assign(d[k],s[k]):s[k]}}catch(e){}return d}
+let S=load();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const still=()=>S.still||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+const short=()=>S.mode===30;
+let TICK=null;
+/* ---------- element data (Z 1–20) ---------- */
+const E=[[1,'H','Hydrogen',1,1,'nonmetal',null],[2,'He','Helium',4,18,'noble',0],[3,'Li','Lithium',7,1,'metal',1],[4,'Be','Beryllium',9,2,'metal',2],[5,'B','Boron',11,13,'metalloid',null],[6,'C','Carbon',12,14,'nonmetal',null],[7,'N','Nitrogen',14,15,'nonmetal',-3],[8,'O','Oxygen',16,16,'nonmetal',-2],[9,'F','Fluorine',19,17,'nonmetal',-1],[10,'Ne','Neon',20,18,'noble',0],
+ [11,'Na','Sodium',23,1,'metal',1],[12,'Mg','Magnesium',24,2,'metal',2],[13,'Al','Aluminum',27,13,'metal',3],[14,'Si','Silicon',28,14,'metalloid',null],[15,'P','Phosphorus',31,15,'nonmetal',-3],[16,'S','Sulfur',32,16,'nonmetal',-2],[17,'Cl','Chlorine',35,17,'nonmetal',-1],[18,'Ar','Argon',40,18,'noble',0],[19,'K','Potassium',39,1,'metal',1],[20,'Ca','Calcium',40,2,'metal',2]]
+ .map(([Z,sym,name,A,g,cat,ion])=>({Z,sym,name,A,g,cat,ion}));
+const EL=Object.fromEntries(E.map(e=>[e.sym,e]));
+function shells(n){const out=[];let r=n;for(const cap of [2,8,8,2]){if(r<=0)break;const k=Math.min(cap,r);out.push(k);r-=k}return out}
+const cfg=n=>shells(n).join('-')||'0';
+const val=Z=>{const s=shells(Z);return s[s.length-1]};
+function behavior(e){const v=val(e.Z);if(e.cat==='noble')return 'already has a stable, full outer shell; rarely forms ions';
+ if(e.ion==null)return 'usually shares electrons instead of forming simple ions';
+ return e.ion>0?`usually loses ${v} electron${v>1?'s':''} → ${e.sym}${sup(e.ion)}`:`usually gains ${8-v} electron${8-v>1?'s':''} → ${e.sym}${sup(e.ion)}`}
+
+
+/* ---------- covalent data + molecule engine ---------- */
+const VAL={H:1,C:4,N:5,O:6,F:7,P:5,S:6,Cl:7},NBD={H:1,C:4,N:3,O:2,F:1,P:3,S:2,Cl:1},TGT=el=>el==='H'?2:8;
+const NONMET=['H','C','N','O','F','P','S','Cl'];
+const DIRS=[[0,-1],[1,0],[0,1],[-1,0]];
+const bk=(i,j)=>i<j?i+'-'+j:j+'-'+i;
+const bpair=k=>k.split('-').map(Number);
+const adjA=(m,i,j)=>{const a=m.atoms[i],b=m.atoms[j];return a&&b&&Math.abs(a.c-b.c)+Math.abs(a.r-b.r)===1};
+function bsum(m,i){let s=0;for(const k in m.bonds){const [a,b]=bpair(k);if(a===i||b===i)s+=m.bonds[k]}return s}
+function astat(m,i){const el=m.atoms[i].el,bs=bsum(m,i),nb=VAL[el]-bs;
+ if(nb<0||bs>NBD[el])return {s:'over',bs,nb:Math.max(nb,0),e:Math.max(nb,0)+2*bs};const e=nb+2*bs;return {s:e<TGT(el)?'under':'ok',bs,nb,e,need:NBD[el]-bs}}
+function cleanBonds(m){for(const k in m.bonds){const [a,b]=bpair(k);if(!m.bonds[k]||!adjA(m,a,b))delete m.bonds[k]}}
+const ORDERF=['C','N','P','H','O','S','F','Cl'];
+function counts(m){const c={};m.atoms.forEach(a=>c[a.el]=(c[a.el]||0)+1);return c}
+function fml(m){const c=counts(m);return ORDERF.filter(e=>c[e]).map(e=>e+(c[e]>1?c[e]:'')).join('')}
+const BCH={1:'—',2:'=',3:'≡'},BNAME={1:'single',2:'double',3:'triple'};
+function connected(m){if(!m.atoms.length)return false;const seen=new Set([0]),st=[0];while(st.length){const i=st.pop();for(const k in m.bonds){const [a,b]=bpair(k),o=a===i?b:b===i?a:-1;if(o>=0&&!seen.has(o)){seen.add(o);st.push(o)}}}return seen.size===m.atoms.length}
+function chainText(m){const n=m.atoms.length;if(n===1)return m.atoms[0].el;const deg=Array(n).fill(0);for(const k in m.bonds){const [a,b]=bpair(k);deg[a]++;deg[b]++}
+ if(deg.some(d=>d>2)||!connected(m))return null;let cur=deg.indexOf(1);if(cur<0)return null;let prev=-1,out=m.atoms[cur].el;
+ for(let s=1;s<n;s++){let nx=-1,o=0;for(const k in m.bonds){const [a,b]=bpair(k),x=a===cur?b:b===cur?a:-1;if(x>=0&&x!==prev){nx=x;o=m.bonds[k]}}if(nx<0)break;out+=BCH[o]+m.atoms[nx].el;prev=cur;cur=nx}return out}
+function bondSummary(m){const c={1:0,2:0,3:0};for(const k in m.bonds)c[m.bonds[k]]++;return [1,2,3].filter(o=>c[o]).map(o=>`${c[o]} ${BNAME[o]} bond${c[o]>1?'s':''}`).join(', ')||'no bonds yet'}
+const lonePairs=m=>m.atoms.reduce((t,a,i)=>t+Math.floor(Math.max(0,astat(m,i).nb)/2),0);
+/* draw a molecule on a grid. o: {cell,ox,oy,mode:'dots'|'lewis'|'struct',status,interactive,sel,nbo(override nb by index),fs} */
+function drawMol(m,o){const cell=o.cell,fs=o.fs||Math.round(cell*.3),P=i=>[o.ox+m.atoms[i].c*cell+cell/2,o.oy+m.atoms[i].r*cell+cell/2],er=Math.max(2.6,cell*.042),gap=fs*.72;let s='';
+ for(const k in m.bonds){const n=m.bonds[k];if(!n)continue;const [i,j]=bpair(k),[x1,y1]=P(i),[x2,y2]=P(j),d=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/d,uy=(y2-y1)/d,px=-uy,py=ux;
+  for(let t=0;t<n;t++){const off=(t-(n-1)/2)*(o.mode==='dots'?cell*.13:cell*.075);
+   if(o.mode==='dots'){const mx=(x1+x2)/2+px*off,my=(y1+y2)/2+py*off;s+=`<circle cx="${f1(mx-ux*er*1.6)}" cy="${f1(my-uy*er*1.6)}" r="${f1(er)}" fill="var(--ele)" stroke="var(--particle-edge)" stroke-width=".6"/><circle cx="${f1(mx+ux*er*1.6)}" cy="${f1(my+uy*er*1.6)}" r="${f1(er)}" fill="var(--ele)" stroke="var(--particle-edge)" stroke-width=".6"/>`}
+   else s+=`<line x1="${f1(x1+ux*gap+px*off)}" y1="${f1(y1+uy*gap+py*off)}" x2="${f1(x2-ux*gap+px*off)}" y2="${f1(y2-uy*gap+py*off)}" stroke="var(--ink)" stroke-width="${f1(Math.max(2,cell*.03))}" stroke-linecap="round"/>`}}
+ m.atoms.forEach((a,i)=>{const [x,y]=P(i),st=astat(m,i);
+  if(o.status){const col=st.s==='ok'?'var(--ok)':st.s==='under'?'var(--cat)':'var(--no)';s+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(cell*.36)}" fill="none" stroke="${col}" stroke-width="2.5" ${st.s==='ok'?'':'stroke-dasharray="6 4"'}/>`}
+  if(o.mode!=='struct'){const nb=o.nbo&&o.nbo[i]!=null?o.nbo[i]:Math.max(0,st.nb),used=new Set();for(const k in m.bonds){if(!m.bonds[k])continue;const [p,q]=bpair(k);if(p!==i&&q!==i)continue;const b=m.atoms[p===i?q:p];DIRS.forEach(([dx,dy],di)=>{if(b.c-a.c===dx&&b.r-a.r===dy)used.add(di)})}
+   const free=[0,1,2,3].filter(d=>!used.has(d)),cnt=free.map(()=>0);let left=nb;for(let pass=0;pass<2&&left>0;pass++)for(let f=0;f<free.length&&left>0;f++){cnt[f]++;left--}
+   free.forEach((d,f)=>{const [dx,dy]=DIRS[d],R=gap+er*1.4,cx=x+dx*R,cy=y+dy*R-(dy===0?fs*.04:0);for(let e=0;e<cnt[f];e++){const sep=cnt[f]===2?(e?1:-1)*er*1.6:0;s+=`<circle cx="${f1(cx+(dy!==0?sep:0))}" cy="${f1(cy+(dx!==0?sep:0))}" r="${f1(er)}" fill="var(--ele)" stroke="var(--particle-edge)" stroke-width=".6"/>`}})}
+  s+=`<text x="${f1(x)}" y="${f1(y+fs*.36)}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="var(--ink)">${a.el}</text>`;
+  if(o.status&&o.labels){const usedL=new Set();for(const k in m.bonds){if(!m.bonds[k])continue;const [p,q]=bpair(k);if(p!==i&&q!==i)continue;const b=m.atoms[p===i?q:p];DIRS.forEach(([dx,dy],di)=>{if(b.c-a.c===dx&&b.r-a.r===dy)usedL.add(di)})}
+   const ld=[2,0,1,3].find(d=>!usedL.has(d));var lx=x,ly=y+cell*.48;if(ld===0)ly=y-cell*.4;else if(ld===1){lx=x+cell*.44;ly=y+cell*.05}else if(ld===3){lx=x-cell*.44;ly=y+cell*.05}else if(ld==null){lx=x+cell*.46;ly=y-cell*.36}}
+  if(o.status&&o.labels)s+=`<text x="${f1(lx)}" y="${f1(ly)}" text-anchor="middle" font-size="${f1(cell*.13)}" font-weight="700" fill="${st.s==='ok'?'var(--ok)':st.s==='under'?'var(--cat)':'var(--no)'}">${st.e}/${TGT(a.el)}${st.s==='ok'?' ✓':''}</text>`});
+ return s}
+const mk=(list,bonds)=>({atoms:list.map(([el,c,r])=>({el,c,r})),bonds:{...bonds}});
+const MOLS={H2:mk([['H',0,0],['H',1,0]],{'0-1':1}),Cl2:mk([['Cl',0,0],['Cl',1,0]],{'0-1':1}),O2:mk([['O',0,0],['O',1,0]],{'0-1':2}),N2:mk([['N',0,0],['N',1,0]],{'0-1':3}),
+ H2O:mk([['H',0,0],['O',1,0],['H',2,0]],{'0-1':1,'1-2':1}),CO2:mk([['O',0,0],['C',1,0],['O',2,0]],{'0-1':2,'1-2':2}),HCl:mk([['H',0,0],['Cl',1,0]],{'0-1':1}),
+ NH3:mk([['H',0,0],['N',1,0],['H',2,0],['H',1,1]],{'0-1':1,'1-2':1,'1-3':1}),CH4:mk([['H',1,0],['H',0,1],['C',1,1],['H',2,1],['H',1,2]],{'0-2':1,'1-2':1,'2-3':1,'2-4':1})};
+function molSVG(key,mode,cell,extra){const m=MOLS[key]||key,w=Math.max(...m.atoms.map(a=>a.c))+1,h=Math.max(...m.atoms.map(a=>a.r))+1;return `<svg viewBox="0 0 ${w*cell} ${h*cell}" width="${w*cell}" height="${h*cell}" style="max-width:100%;height:auto" role="img" aria-label="${extra&&extra.label||'molecule diagram'}">${drawMol(m,Object.assign({cell,ox:0,oy:0,mode},extra||{}))}</svg>`}
+
+/* ---------- glossary ---------- */
+const GL=[['covalent bond','A bond formed when two atoms share a pair of electrons.',()=>molSVG('H2','dots',56,{label:'H:H'})],
+ ['shared pair','A pair of electrons shared by two atoms. It is attracted to both nuclei.',()=>molSVG('Cl2','dots',56,{label:'Cl:Cl'})],
+ ['valence electron','An electron in the outermost energy level (shell) of an atom.',()=>'O: 2-<b>6</b> → 6 valence electrons'],
+ ['molecule','A neutral group of atoms held together by covalent bonds.',()=>molSVG('H2O','lewis',50,{label:'water molecule'})],
+ ['diatomic molecule','A molecule made of exactly two atoms, such as H₂, O₂, N₂, Cl₂, or HCl.',()=>molSVG('N2','lewis',56,{label:'N2'})],
+ ['Lewis dot structure','A diagram that shows valence electrons as dots, with bonding pairs between atoms and lone pairs on single atoms.',()=>molSVG('NH3','dots',46,{label:'ammonia Lewis structure'})],
+ ['lone pair','A pair of valence electrons that belongs to one atom and is not shared.',()=>molSVG('H2O','lewis',50,{label:'two lone pairs on oxygen'})+' <span class="small">2 lone pairs on O</span>'],
+ ['bonding pair','A pair of electrons shared between two atoms; shown as a line or two dots between them.',()=>molSVG('HCl','dots',56,{label:'HCl bonding pair'})],
+ ['single bond','One shared pair of electrons.',()=>molSVG('H2','lewis',56,{label:'H–H'})],
+ ['double bond','Two shared pairs of electrons between the same two atoms.',()=>molSVG('O2','lewis',56,{label:'O=O'})],
+ ['triple bond','Three shared pairs of electrons between the same two atoms.',()=>molSVG('N2','lewis',56,{label:'N≡N'})],
+ ['structural formula','A diagram that uses lines to show how atoms are connected.',()=>molSVG('CO2','struct',50,{label:'O=C=O'})+' <span class="eq">O=C=O</span>'],
+ ['molecular formula','Shows the actual number of each kind of atom in one molecule.',()=>'<span class="formula">H₂O</span> = 2 H atoms + 1 O atom'],
+ ['network covalent','A substance whose atoms are covalently bonded in one huge continuous network (no separate molecules), like diamond or quartz.',()=>'<span class="eq">C–C–C–C<br>|&nbsp;&nbsp;|&nbsp;&nbsp;|&nbsp;&nbsp;|<br>C–C–C–C</span>']];
+const GDEF=Object.fromEntries(GL.map(g=>[g[0],g[1]]));
+const T=(w,l)=>`<button class="term" data-term="${w}">${l||w}</button>`;
+let glossSel=0;
+function renderGloss(){const g=GL[glossSel];$('#gloss').innerHTML=`<div class="row" style="justify-content:space-between"><h3>Glossary</h3><button class="btn ghost sm" id="glossClose">Close</button></div><div class="glossterms">${GL.map((x,i)=>`<button data-g="${i}" aria-pressed="${i===glossSel}">${x[0]}</button>`).join('')}</div><div class="glossdef" aria-live="polite"><div style="flex:1 1 260px"><b style="text-transform:capitalize">${g[0]}</b><p>${g[1]}</p></div><div>${g[2]()}</div></div>`;
+ $$('[data-g]').forEach(b=>b.onclick=()=>{glossSel=+b.dataset.g;renderGloss()});$('#glossClose').onclick=()=>toggleGloss(false)}
+function toggleGloss(on){$('#gloss').hidden=!on;$('#glossBtn').setAttribute('aria-expanded',String(on));if(on)renderGloss()}
+/* ---------- shared UI helpers ---------- */
+function hint(id,text){if(S.level===4)return '';if(S.level===1)return `<p class="hint"><b>Hint:</b> ${text}</p>`;
+ return `<div><button class="btn ghost sm" data-hint="${id}" aria-expanded="false">Show hint</button><p class="hint" id="h-${id}" hidden><b>Hint:</b> ${text}</p></div>`}
+const starter=t=>S.level<=2?`<p class="starter">Sentence starter: ${t}</p>`:'';
+function mcHTML(key,q,st,opts={}){const a=st[key];const ok=a!=null&&q.o[a][1];
+ return `<fieldset class="mc" data-mc="${key}"><legend>${q.q}</legend>${sshuf(q.o.length,key).map(i=>`<label class="opt"><input type="radio" name="mc-${key}" value="${i}" ${a===i?'checked':''}><span>${q.o[i][0]}</span></label>`).join('')}
+ <p class="fb ${a==null?'':ok?'ok':'no'}" aria-live="polite">${a==null?'':(ok?'Correct. ':'Not quite. ')+(q.o[a][2]||'')}</p></fieldset>`}
+function wireMC(root,st,qs,after){$$('[data-mc]',root).forEach(fs=>{const key=fs.dataset.mc;$$('input',fs).forEach(r=>r.onchange=()=>{st[key]=+r.value;save();after?after():null})})}
+
+/* ---------- Bohr + Lewis drawings ---------- */
+function bohr(Z,ne,opts={}){const e=Object.values(EL).find(x=>x.Z===Z),N=e.A-Z,q=Z-ne,sh=shells(ne),R=[44,66,88,110];let s=`<svg class="atom" viewBox="0 0 260 260" role="img" aria-label="${e.name} ${q?'ion':'atom'}: ${Z} protons, ${N} neutrons, ${ne} electrons in shells ${cfg(ne)}">`;
+ const used=Math.max(sh.length,shells(Z).length);
+ for(let i=0;i<used;i++)s+=`<circle cx="130" cy="130" r="${R[i]}" fill="none" stroke="var(--line)" stroke-width="1.5" ${i>=sh.length?'stroke-dasharray="4 4"':''}/>`;
+ if(q)s+=`<circle cx="130" cy="130" r="${R[Math.max(0,sh.length-1)]+10}" fill="none" stroke="${q>0?'var(--cat)':'var(--an)'}" stroke-width="3" stroke-dasharray="7 5"/>`;
+ s+=`<circle cx="130" cy="130" r="28" fill="var(--panel2)" stroke="var(--muted)"/><text x="130" y="127" text-anchor="middle" font-size="13" font-weight="700" fill="var(--pro)">${Z} p⁺</text><text x="130" y="143" text-anchor="middle" font-size="13" font-weight="700" fill="var(--neu)">${N} n⁰</text>`;
+ sh.forEach((c,i)=>{for(let k=0;k<c;k++){const a=(-90+k*360/c+i*14)*Math.PI/180;s+=`<circle cx="${f1(130+R[i]*Math.cos(a))}" cy="${f1(130+R[i]*Math.sin(a))}" r="5.5" fill="var(--ele)" stroke="var(--particle-edge)"/>`}});
+ s+=`<text x="252" y="26" text-anchor="end" font-size="22" font-weight="700" fill="${q>0?'var(--cat)':q<0?'var(--an)':'var(--ink)'}">${e.sym}${sup(q)}</text>`;
+ return s+'</svg>'}
+function lewis(sym,dots,q){let s=`<svg class="lewis" viewBox="0 0 150 90" role="img" aria-label="Lewis diagram of ${sym}${q?sup(q):''} with ${q>0?0:dots} dots">`;
+ const cx=75,cy=47,D=[[0,-24],[24,0],[0,24],[-24,0]];
+ if(q>0){s+=`<text x="${cx}" y="${cy+9}" text-anchor="middle" font-size="28" font-weight="700" fill="var(--ink)">${sym}</text><text x="${cx+22}" y="${cy-8}" font-size="16" font-weight="700" fill="var(--cat)">${sup(q)}</text>`;return s+'</svg>'}
+ const n=q<0?8:dots;for(let side=0;side<4;side++){const cnt=(n>side?1:0)+(n>side+4?1:0),[dx,dy]=D[side];
+  for(let j=0;j<cnt;j++){const o=cnt===2?(j?6:-6):0,x=cx+dx+(side%2===0?o:0),y=cy+dy+(side%2===1?o:0)-1;s+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="3.6" fill="var(--ele)"/>`}}
+ s+=`<text x="${cx}" y="${cy+9}" text-anchor="middle" font-size="28" font-weight="700" fill="var(--ink)">${sym}</text>`;
+ if(q<0)s+=`<text x="${cx-40}" y="${cy+12}" font-size="40" fill="var(--muted)">[</text><text x="${cx+30}" y="${cy+12}" font-size="40" fill="var(--muted)">]</text><text x="${cx+44}" y="${cy-14}" font-size="16" font-weight="700" fill="var(--an)">${sup(q)}</text>`;
+ return s+'</svg>'}
+
+
+/* ---------- Module 1: valence electrons ---------- */
+const PT_COLS=[1,2,13,14,15,16,17,18];
+function periodOf(Z){return Z<=2?1:Z<=10?2:Z<=18?3:4}
+const M1Q={o:{q:'Oxygen is 2-6. How many more electrons does oxygen typically need to complete an octet in simple covalent molecules?',o:[['2',1,'6 + 2 = 8. Oxygen gets those 2 electrons by sharing, so it usually forms 2 covalent bonds.'],['6',0,'Oxygen already has 6; it needs 8 in total.'],['1',0,'6 + 1 = 7, not 8.'],['8',0,'8 is the total in a full octet, not how many more it needs.']]},
+ n:{q:'Nitrogen is 2-5. How many covalent bonds does nitrogen commonly form in simple molecules?',o:[['3',1,'5 + 3 shared = 8, so nitrogen forms 3 bonds (as in NH₃).'],['5',0,'5 is its number of valence electrons, not bonds.'],['2',0,'5 + 2 = 7, not a full octet.'],['8',0,'No atom here forms 8 bonds.']]},
+ d1:{q:'Which kinds of elements usually form covalent bonds with each other?',o:[['Nonmetals',1,'Nonmetal atoms share electrons with each other.'],['Metals',0,'Metals usually lose electrons and form ions.'],['Noble gases',0,'Noble gases already have full outer shells and rarely bond.']]},
+ d2:{q:'Why do nonmetals tend to share electrons instead of transferring them?',o:[['Both atoms attract electrons strongly, so neither gives electrons away; sharing lets both complete an outer shell.',1,'Neither atom “wins” the electrons, so they share.'],['Nonmetals have no valence electrons.',0,'Nonmetals have 4–7 valence electrons (H has 1).'],['Sharing makes the atoms into ions.',0,'Sharing makes neutral molecules, not ions.']]},
+ d3:{q:'How does the number of valence electrons help predict bonding?',o:[['Bonds needed = 8 − valence electrons (2 − 1 for hydrogen).',1,'C: 8−4 = 4 bonds; N: 3; O: 2; F and Cl: 1; H: 1.'],['Bonds = valence electrons.',0,'That works only for C and H. Try O: 6 valence electrons but only 2 bonds.'],['Every atom forms 1 bond.',0,'Carbon forms 4 and nitrogen forms 3.']]}};
+const m1Done=()=>Object.keys(M1Q).every(k=>S.m1.q[k]!=null&&M1Q[k].o[S.m1.q[k]][1]);
+function bondsText(e){if(e.cat==='noble')return '0 (full outer shell)';if(NBD[e.sym])return String(NBD[e.sym]);return 'usually forms ions, not covalent bonds'}
+function m1(){const st=S.m1,e=EL[st.sel],v=val(e.Z);st.seen[e.sym]=1;let cells='';PT_COLS.forEach(g=>cells+=`<span class="gh">${g}</span>`);
+ for(let p=1;p<=4;p++)PT_COLS.forEach(g=>{const el=E.find(x=>x.g===g&&periodOf(x.Z)===p);const key=el&&NONMET.includes(el.sym);cells+=el?`<button class="elb ${el.cat} ${st.seen[el.sym]?'seen':''}" style="${key?'':'opacity:.55'}" data-el="${el.sym}" aria-pressed="${el.sym===e.sym}" aria-label="${el.name}, atomic number ${el.Z}${key?', common covalent nonmetal':''}"><span class="z">${el.Z}</span><span class="s">${el.sym}</span></button>`:`<span class="gap"></span>`});
+ const showB=S.level===1||(st.q.o!=null&&M1Q.o.o[st.q.o][1]&&st.q.n!=null&&M1Q.n.o[st.q.n][1]);
+ return `<section><div class="shead"><div class="t"><p class="eyebrow">Module 1 · 5 min</p><h2>Valence electrons and nonmetals</h2><p>Click the bright nonmetal tiles (H, C, N, O, F, P, S, Cl). Use the ${T('valence electron','valence electrons')} to predict how many covalent bonds each atom forms.</p></div></div>
+ <div class="grid2"><div class="card"><div class="tablewrap"><div class="ptable">${cells}</div></div>
+  <div class="keyrow"><span><i style="background:var(--an)"></i>nonmetal</span><span><i style="background:var(--cat)"></i>metal</span><span><i style="background:var(--ok)"></i>metalloid</span><span><i style="background:var(--muted)"></i>noble gas</span><span>Bright tiles = common covalent nonmetals.</span></div>
+  <div class="stage">${bohr(e.Z,e.Z)}</div><p class="caption">Bohr models and Lewis structures are simplified pictures. Protons are red, neutrons blue, electrons grey.</p></div>
+ <div class="stack"><div class="card"><h3>${e.name} (${e.sym})</h3><div class="readout"><div class="ro"><span>Atomic number</span><b>${e.Z}</b></div><div class="ro"><span>Electrons (neutral)</span><b>${e.Z}</b></div><div class="ro"><span>Electron configuration</span><b>${cfg(e.Z)}</b></div><div class="ro"><span>Valence electrons</span><b>${v}</b></div>${showB?`<div class="ro"><span>Common covalent bonds</span><b style="font-size:${NBD[e.sym]!=null||e.cat==='noble'?'1.15rem':'.8rem'}">${bondsText(e)}</b></div>`:''}</div>
+  <div class="row"><div>${lewis(e.sym,v,0)}</div><p class="small muted" style="flex:1 1 160px">Lewis dot diagram: each unpaired dot can become part of a shared pair (a bond).</p></div>
+  ${showB?'':'<p class="small muted">Answer the two prediction questions to unlock the “common covalent bonds” readout.</p>'}</div>
+  <div class="card"><h3>Predict</h3>${mcHTML('o',M1Q.o,st.q)}${mcHTML('n',M1Q.n,st.q)}</div>
+  <div class="card"><h3>Discovery questions</h3>${mcHTML('d1',M1Q.d1,st.q)}${mcHTML('d2',M1Q.d2,st.q)}${mcHTML('d3',M1Q.d3,st.q)}
+  <p class="note mis small"><b>Note:</b> the octet rule is a useful introductory model. There are exceptions beyond this lesson.</p></div></div></div></section>`}
+function m1w(){$$('[data-el]').forEach(b=>b.onclick=()=>{S.m1.sel=b.dataset.el;save();show('m1',true)});wireMC($('#views'),S.m1.q,null,()=>show('m1',true))}
+
+/* ---------- Module 2: how covalent bonds form ---------- */
+const M2Q=[{q:'What is being shared in a covalent bond?',o:[['A pair of electrons',1,'Each atom contributes one electron to the shared pair here.'],['Protons',0,'Protons stay in each nucleus.'],['Neutrons',0,'Neutrons stay in each nucleus.']]},
+ {q:'Which types of atoms usually form covalent bonds?',o:[['Nonmetal atoms bonding with nonmetal atoms',1,'H, C, N, O, Cl and other nonmetals share electrons.'],['Metal atoms with nonmetal atoms',0,'That usually makes ionic compounds.'],['Noble gas atoms',0,'Noble gases already have full shells.']]},
+ {q:'Why do hydrogen and chlorine share electrons instead of transferring them?',o:[['Both atoms attract electrons, so sharing lets each count a full outer shell.',1,'Neither atom gives up its electron completely.'],['Hydrogen is a metal.',0,'Hydrogen behaves as a nonmetal here.'],['Sharing gets rid of electrons permanently.',0,'Shared electrons stay between the atoms; nothing is given away.']]}];
+const m2Done=()=>S.m2.bonded.H&&S.m2.bonded.Cl&&M2Q.every((q,i)=>S.m2.q['q'+i]!=null&&q.o[S.m2.q['q'+i]][1]);
+const M2X={x:600,k:0,drag:null};
+const BOND_X=430;
+function m2svg(){const st=S.m2,isH=st.tab==='H',bonded=!!st.bonded[st.tab],k=bonded?(TICK&&!still()?M2X.k:1):0,lx=280,rx=bonded?lerp(M2X.x,isH?370:400,ease(k)):M2X.x;let s='';
+ if(isH){const R=60;[lx,rx].forEach((x,i)=>{s+=`<circle cx="${f1(x)}" cy="180" r="${R}" fill="var(--glow)" fill-opacity=".35" stroke="var(--line)" stroke-width="2" stroke-dasharray="5 4"/><circle cx="${f1(x)}" cy="180" r="11" fill="var(--pro)"/><text x="${f1(x)}" y="184" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">+</text><text x="${f1(x)}" y="268" text-anchor="middle" font-size="13" font-weight="700" fill="var(--muted)">H nucleus (1 p⁺)</text>`});
+  const mid=(lx+rx)/2,e1=[lerp(lx-R,mid,ease(k)),lerp(180,170,ease(k))],e2=[lerp(rx+R,mid,ease(k)),lerp(180,190,ease(k))];
+  [e1,e2].forEach(([x,y])=>s+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="8" fill="var(--ele)" stroke="var(--particle-edge)" stroke-width="1.5"/>`);
+  if(bonded&&k>.95)s+=`<text x="${f1(mid)}" y="110" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent)">shared pair</text><line x1="${f1(mid)}" y1="116" x2="${f1(mid)}" y2="158" stroke="var(--accent)" stroke-dasharray="3 3"/>`}
+ else{const cell=110,cy=180,fs=34,er=4.6,D=fs*.72+er*1.4;const atom=(x,dir)=>{let a=`<text x="${f1(x)}" y="${f1(cy+fs*.36)}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="var(--ink)">Cl</text>`;
+   [[0,-1],[0,1],[-dir,0]].forEach(([dx,dy])=>{const cx=x+dx*D,cyy=cy+dy*D;for(const sg of [-1,1])a+=`<circle cx="${f1(cx+(dy!==0?sg*er*1.7:0))}" cy="${f1(cyy+(dx!==0?sg*er*1.7:0))}" r="${er}" fill="var(--ele)" stroke="var(--particle-edge)" stroke-width=".6"/>`});return a};
+  s+=atom(lx,1)+atom(rx,-1);const mid=(lx+rx)/2,a1=[lerp(lx+D,mid-er*1.7,ease(k)),cy],a2=[lerp(rx-D,mid+er*1.7,ease(k)),cy];
+  [a1,a2].forEach(([x,y])=>s+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${er+1}" fill="var(--ele)" stroke="var(--particle-edge)" stroke-width=".8"/>`);
+  if(bonded&&k>.95){[lx,rx].forEach(x=>s+=`<circle cx="${f1(x)}" cy="${cy}" r="${D+16}" fill="none" stroke="var(--ok)" stroke-width="2" stroke-dasharray="6 4"/><text x="${f1(x)}" y="${cy+D+38}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ok)">8 electrons ✓</text>`);s+=`<text x="${f1(mid)}" y="${cy-D-34}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent)">shared pair counts for both</text>`}
+  else [lx,rx].forEach(x=>s+=`<text x="${f1(x)}" y="${cy+D+38}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--muted)">7 valence e⁻</text>`)}
+ if(!bonded)s+=`<g class="atm" tabindex="0" role="slider" aria-label="${isH?'Right hydrogen atom':'Right chlorine atom'}: drag left, or press the left arrow key, to bring it closer" aria-valuenow="${Math.round(M2X.x)}" id="m2drag"><circle class="fr" cx="${f1(rx)}" cy="180" r="${isH?66:58}" fill="transparent" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="2 6"/></g><text x="${f1(rx)}" y="60" text-anchor="middle" font-size="12" fill="var(--accent)">← drag me</text>`;
+ return s}
+function m2eq(){const isH=S.m2.tab==='H',b=S.m2.bonded[S.m2.tab];return isH?`H· + ·H → ${b?'H:H → H—H':'?'}`:`Cl· + ·Cl → ${b?'Cl:Cl → Cl—Cl':'?'}`}
+function m2(){const st=S.m2,isH=st.tab==='H',b=!!st.bonded[st.tab];if(!b)M2X.x=600;
+ return `<section><div class="shead"><div class="t"><p class="eyebrow">Module 2 · 7 min</p><h2>How covalent bonds form</h2><p>Drag the atoms together and watch what happens to their valence electrons. A ${T('covalent bond')} forms when two atoms share a pair of electrons.</p></div></div>
+ <div class="wide"><div class="card"><div class="chips" role="group" aria-label="Choose a molecule"><button data-tab="H" aria-pressed="${isH}">Hydrogen (H₂)${st.bonded.H?' ✓':''}</button><button data-tab="Cl" aria-pressed="${!isH}">Chlorine (Cl₂)${st.bonded.Cl?' ✓':''}</button></div>
+  <div class="stage"><svg class="big" id="m2svg" viewBox="0 0 700 300" role="group" aria-label="Two ${isH?'hydrogen':'chlorine'} atoms">${m2svg()}</svg></div>
+  <p class="eq" id="m2eq" style="font-size:1.25rem">${m2eq()}</p>
+  <div class="row"><button class="btn sm" id="m2go" ${b?'disabled':''}>Bring the atoms together</button><button class="btn ghost sm" id="m2reset">Reset</button></div>
+  <div id="m2exp">${b?(isH?'<p class="note ok"><b>A covalent bond forms when two atoms share a pair of electrons.</b> Each hydrogen now has access to 2 electrons in the shared region: a stable duet, like helium.</p>':'<p class="note ok">Each chlorine shares one electron. The shared pair counts toward <b>both</b> octets, so each Cl has 3 lone pairs + 1 shared pair = 8 electrons. Structural formula: <b>Cl—Cl</b>.</p>'):'<p class="muted small">Bring the atoms close enough and the bond will form.</p>'}</div></div>
+ <div class="stack"><div class="card"><h3>Questions</h3>${st.bonded.H&&st.bonded.Cl?M2Q.map((q,i)=>mcHTML('q'+i,q,st.q)).join(''):'<p class="muted">Form both H₂ and Cl₂ to unlock.</p>'}</div>
+  <div class="note"><b>Scientific accuracy:</b> covalent bonds usually form between nonmetals. The shared pair is attracted to <b>both</b> nuclei, which holds the atoms together. Covalent bonding often makes separate molecules, but some substances (diamond, quartz) form huge networks instead.</div>
+  <div class="note mis"><b>Misconception:</b> in a covalent bond, electrons are not given away permanently, and they don't belong to only one atom. They are shared.</div></div></div></section>`}
+function m2w(){const st=S.m2,svg=$('#m2svg');const rd=()=>{svg.innerHTML=m2svg();$('#m2eq').textContent=m2eq()};
+ const bond=()=>{if(st.bonded[st.tab])return;st.bonded[st.tab]=1;save();M2X.k=still()?1:0;
+  if(still()){show('m2',true);return}TICK=dt=>{M2X.k=Math.min(1,M2X.k+dt/.9);rd();if(M2X.k>=1){TICK=null;show('m2',true)}}};
+ const setX=x=>{M2X.x=clamp(x,BOND_X-30,620);if(M2X.x<=BOND_X)bond();else rd()};
+ const toSvg=ev=>{const pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;return pt.matrixTransform(svg.getScreenCTM().inverse())};
+ svg.addEventListener('pointerdown',ev=>{if(!ev.target.closest('#m2drag'))return;ev.preventDefault();M2X.drag={dx:toSvg(ev).x-M2X.x};try{svg.setPointerCapture(ev.pointerId)}catch(e){}});
+ svg.addEventListener('pointermove',ev=>{if(!M2X.drag||st.bonded[st.tab])return;setX(toSvg(ev).x-M2X.drag.dx)});
+ svg.addEventListener('pointerup',()=>{M2X.drag=null});
+ svg.addEventListener('keydown',ev=>{if(!ev.target.closest('#m2drag'))return;if(ev.key==='ArrowLeft'){ev.preventDefault();setX(M2X.x-30);const d=$('#m2drag');if(d)d.focus()}});
+ $$('[data-tab]').forEach(b=>b.onclick=()=>{st.tab=b.dataset.tab;save();TICK=null;show('m2',true)});
+ $('#m2go').onclick=()=>{M2X.x=BOND_X;bond()};$('#m2reset').onclick=()=>{delete st.bonded[st.tab];save();TICK=null;show('m2',true)};
+ wireMC($('#views'),st.q,null,()=>show('m2',true))}
+
+/* ---------- molecule builder (Modules 3 and 4) ---------- */
+const TN={H2:['hydrogen','H₂',{H:2}],Cl2:['chlorine','Cl₂',{Cl:2}],O2:['oxygen gas','O₂',{O:2}],N2:['nitrogen gas','N₂',{N:2}],H2O:['water','H₂O',{H:2,O:1}],NH3:['ammonia','NH₃',{N:1,H:3}],CH4:['methane','CH₄',{C:1,H:4}],CO2:['carbon dioxide','CO₂',{C:1,O:2}],HCl:['hydrogen chloride','HCl',{H:1,Cl:1}],
+ HCN:['hydrogen cyanide','HCN',{H:1,C:1,N:1}],PCl3:['phosphorus trichloride','PCl₃',{P:1,Cl:3}],CCl4:['carbon tetrachloride','CCl₄',{C:1,Cl:4}]};
+const HINT4={H2O:'Oxygen has 6 valence electrons, so it needs 2 shared pairs. Each hydrogen needs 1.',NH3:'Nitrogen needs 3 shared pairs; each hydrogen needs 1. Nitrogen keeps one lone pair.',CH4:'Carbon has 4 valence electrons and needs 4 shared pairs, one to each hydrogen.',CO2:'Carbon needs 4 shared pairs, but there are only 2 oxygen atoms. Each oxygen needs 2. How many pairs on each side?',O2:'One shared pair leaves each oxygen at 7 electrons. Add another pair.',N2:'Each nitrogen needs 3 more electrons, so it needs 3 shared pairs.',H2:'Each hydrogen needs just 1 shared pair (a duet).',Cl2:'Each chlorine needs 1 more electron.',HCl:'H needs 1 shared pair; Cl needs 1.'};
+const BLD={m3:{fixed:true,cell:120,targets:()=>[{k:'O2',pre:[['O',0,0],['O',1,0]]},{k:'N2',pre:[['N',0,0],['N',1,0]]},{k:'H2O',pre:[['H',0,0],['O',1,0],['H',2,0]]}]},
+ m4:{fixed:false,cell:86,cols:7,rows:5,targets:()=>{const core=short()?['H2O','NH3','CH4','CO2']:['H2','Cl2','O2','N2','H2O','NH3','CH4','CO2','HCl'];const t=core.map(k=>({k}));if(S.level===4)t.push(...['HCN','PCl3','CCl4'].map(k=>({k,opt:1})));return t}}};
+const clone=m=>JSON.parse(JSON.stringify(m));
+function getMol(key){const st=S[key],t=BLD[key].targets()[st.ti];if(key==='m4')return st.mol;if(!st.mols[t.k])st.mols[t.k]={atoms:t.pre.map(([el,c,r])=>({el,c,r})),bonds:{}};return st.mols[t.k]}
+const bDoneB=key=>BLD[key].targets().filter(t=>!t.opt).every(t=>S[key].done[t.k]);
+function evalMol(m,t){const want=TN[t.k][2],c=counts(m),els=new Set([...Object.keys(want),...Object.keys(c)]);
+ if(!m.atoms.length)return {ok:false,msg:'Add atoms to the workspace first.'};
+ if([...els].some(e=>(want[e]||0)!==(c[e]||0)))return {ok:false,msg:`Check your atoms. ${TN[t.k][0][0].toUpperCase()+TN[t.k][0].slice(1)} (${TN[t.k][1]}) contains ${Object.entries(want).map(([e,n])=>`${n} ${e}`).join(' and ')}. You have ${Object.entries(c).map(([e,n])=>`${n} ${e}`).join(', ')}.`};
+ if(!connected(m))return {ok:false,msg:'All the atoms must be joined into one molecule by shared pairs.'};
+ const over=m.atoms.findIndex((a,i)=>astat(m,i).s==='over');if(over>=0)return {ok:false,bad:over,msg:`The ${m.atoms[over].el} atom (red ring) has too many shared pairs for this introductory bonding pattern.`};
+ const under=m.atoms.findIndex((a,i)=>astat(m,i).s==='under');if(under>=0)return {ok:false,bad:under,msg:`The ${m.atoms[under].el} atom (amber ring) does not yet have a complete outer shell in this simplified model.`};
+ return {ok:true}}
+let bfb={m3:'',m4:''},bok={m3:false,m4:false};
+function bview(key){const st=S[key],cf=BLD[key],ts=cf.targets();st.ti=clamp(st.ti,0,ts.length-1);const t=ts[st.ti],m=getMol(key),cell=cf.cell,fixed=cf.fixed;
+ let W,H,ox,oy;if(fixed){const mc=Math.max(...m.atoms.map(a=>a.c)),mr=Math.max(...m.atoms.map(a=>a.r));W=(mc+2)*cell;H=(mr+2)*cell;ox=cell/2;oy=cell/2}else{W=cf.cols*cell;H=cf.rows*cell;ox=0;oy=0}
+ let s='';if(!fixed)for(let c=0;c<cf.cols;c++)for(let r=0;r<cf.rows;r++)s+=`<circle cx="${c*cell+cell/2}" cy="${r*cell+cell/2}" r="2.5" fill="var(--line)"/>`;
+ s+=drawMol(m,{cell,ox,oy,mode:st.view,status:true,labels:true});
+ const P=i=>[ox+m.atoms[i].c*cell+cell/2,oy+m.atoms[i].r*cell+cell/2];
+ for(let i=0;i<m.atoms.length;i++)for(let j=i+1;j<m.atoms.length;j++){if(!adjA(m,i,j))continue;const k=bk(i,j),n=m.bonds[k]||0,[x1,y1]=P(i),[x2,y2]=P(j),mx=(x1+x2)/2,my=(y1+y2)/2,hor=y1===y2;
+  const bx=mx+(hor?0:cell*.26),by=my+(hor?cell*.27:0);
+  s+=`<g class="bh" tabindex="0" role="button" data-key="b${k}" data-b="${k}" aria-label="Shared pairs between ${m.atoms[i].el} and ${m.atoms[j].el}: ${n}${n?' ('+BNAME[n]+' bond)':''}. Press Enter or plus to add a pair, minus to remove one."><rect x="${f1(mx-(hor?cell*.22:cell*.16))}" y="${f1(my-(hor?cell*.16:cell*.22))}" width="${f1(hor?cell*.44:cell*.32)}" height="${f1(hor?cell*.32:cell*.44)}" fill="transparent"/>`+
+   (n?`<circle class="fr" cx="${f1(bx)}" cy="${f1(by)}" r="${f1(cell*.1)}" fill="var(--panel2)" stroke="var(--accent)" stroke-width="1.5"/><text x="${f1(bx)}" y="${f1(by+cell*.045)}" text-anchor="middle" font-size="${f1(cell*.12)}" font-weight="700" fill="var(--accent)">${n}</text>`
+   :`<circle class="fr" cx="${f1(mx)}" cy="${f1(my)}" r="${f1(cell*.11)}" fill="var(--panel2)" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="3 3"/><text x="${f1(mx)}" y="${f1(my+cell*.05)}" text-anchor="middle" font-size="${f1(cell*.15)}" font-weight="700" fill="var(--accent)">+</text>`)+`</g>`}
+ m.atoms.forEach((a,i)=>{const [x,y]=P(i),as=astat(m,i);s+=`<g class="atm" tabindex="0" role="button" data-key="a${i}" data-ai="${i}" aria-label="${a.el} atom: ${as.e} of ${TGT(a.el)} electrons, ${as.s==='ok'?'complete':as.s==='under'?'needs more shared pairs':'too many shared pairs'}${st.sel===i?', selected':''}."><circle class="fr" cx="${f1(x)}" cy="${f1(y)}" r="${f1(cell*.25)}" fill="transparent" stroke="${st.sel===i?'var(--accent)':'transparent'}" stroke-width="3"/></g>`});
+ const alist=m.atoms.map((a,i)=>{const as=astat(m,i);return `<div class="${as.s}"><b style="min-width:2em">${a.el}${m.atoms.filter(x=>x.el===a.el).length>1?'<sub>'+(m.atoms.slice(0,i+1).filter(x=>x.el===a.el).length)+'</sub>':''}</b><span>${as.bs} shared pair${as.bs===1?'':'s'} · ${Math.floor(as.nb/2)} lone pair${Math.floor(as.nb/2)===1?'':'s'} → ${as.e}/${TGT(a.el)} ${as.s==='ok'?'✓':as.s==='under'?(S.level<=2?`(needs ${as.need} more shared pair${as.need===1?'':'s'})`:'(incomplete)'):'(too many shared pairs)'}</span></div>`}).join('');
+ const bl=Object.keys(m.bonds).filter(k=>m.bonds[k]).map(k=>{const [i,j]=bpair(k);return `${m.atoms[i].el}–${m.atoms[j].el}: ${m.bonds[k]} shared pair${m.bonds[k]>1?'s':''} → ${BNAME[m.bonds[k]]} bond`});
+ const done=!!st.done[t.k],ct=chainText(m),elems=Object.keys(counts(m));
+ return `<div class="tchips" role="group" aria-label="Molecules">${ts.map((x,i)=>`<button data-ti="${i}" aria-current="${i===st.ti}" class="${st.done[x.k]?'ok':''}">${x.opt?'★ ':''}${TN[x.k][1]}</button>`).join('')}</div>
+ <div class="wide"><div class="card"><div class="row" style="justify-content:space-between"><h3>Build ${TN[t.k][0]} (${TN[t.k][1]})</h3>${done?'<span class="badge ok">done ✓</span>':''}</div>
+  ${fixed?'':`<div><p class="small muted" style="margin-bottom:6px">Nonmetal atoms: click to add next to the selected atom, or drag onto the grid.</p><div class="mbank">${NONMET.map(e=>`<button draggable="true" data-add="${e}" aria-label="Add a ${e} atom (${VAL[e]} valence electrons)">${e}<small>${VAL[e]} e⁻</small></button>`).join('')}</div></div>`}
+  <div class="stage"><svg class="big" id="bsvg" viewBox="0 0 ${W} ${H}" style="${fixed?'max-width:'+(W*1.3)+'px;margin:auto':''}" role="group" aria-label="Molecule workspace">${s}</svg></div>
+  <p class="caption">Click the <b>+</b> between two atoms to add a shared pair; click again for a double or triple bond (a fourth click removes it). Rings: green = complete outer shell; amber dashed = needs more; red dashed = too many.${fixed?'':' Drag atoms to move them.'}</p>
+  <div class="chips" role="group" aria-label="Diagram style">${[['dots','Electron dots'],['lewis','Lewis structure'],['struct','Structural formula']].map(([v,l])=>`<button data-view="${v}" aria-pressed="${st.view===v}">${l}</button>`).join('')}</div>
+  <div class="row">${fixed?'<button class="btn ghost sm" id="bClear">Reset bonds</button>':`<button class="btn ghost sm" id="bDel" ${st.sel==null?'disabled':''}>Remove selected atom</button><button class="btn ghost sm" id="bClear">Clear workspace</button>`}<button class="btn" id="bChk">Check molecule</button></div>
+  <p class="fb ${bok[key]?'ok':'no'}" aria-live="polite">${esc(bfb[key])}</p>
+  ${done?`<div class="note ok"><b>${TN[t.k][1]}</b> ✓ ${key==='m3'&&bl.length?'· Bond type: <b>'+[...new Set(Object.values(m.bonds).filter(Boolean).map(o=>BNAME[o]))].join(' and ')+'</b>':''}${st.ti<ts.length-1?` <button class="btn sm" id="bNext">Next ▶</button>`:''}</div>`:''}</div>
+ <div class="stack"><div class="card"><h3>Atom check</h3><div class="alist">${alist||'<p class="muted small">No atoms yet.</p>'}</div>
+  <h3>Bonds</h3><div class="alist">${bl.map(b=>`<div>${b}</div>`).join('')||'<p class="muted small">No shared pairs yet.</p>'}</div>
+  <div class="readout"><div class="ro"><span>Molecular formula</span><b>${m.atoms.length?toSub(fml(m)):'–'}</b></div><div class="ro"><span>Structural formula</span><b>${ct&&m.atoms.length>1&&Object.keys(m.bonds).length?ct:m.atoms.length>2&&connected(m)?'see diagram':'–'}</b></div><div class="ro"><span>Lone pairs</span><b>${lonePairs(m)}</b></div><div class="ro"><span>Element or compound?</span><b style="font-size:.9rem">${!m.atoms.length?'–':elems.length===1?'element (not a compound)':'compound'}</b></div></div></div>
+  ${HINT4[t.k]?`<div class="card">${hint('b'+t.k,HINT4[t.k])}</div>`:''}
+  ${key==='m4'?'<div class="note"><b>Formulas and structures:</b> a molecular formula (H₂O) shows how many of each atom; a structural formula (H—O—H) shows how they connect; a Lewis structure also shows bonding pairs and lone pairs.</div><div class="note mis"><b>Misconception:</b> not every covalent substance is a compound. O₂, N₂, H₂ and Cl₂ are molecules of a single element.</div>':'<div class="note mis"><b>Misconception:</b> a double bond means two shared <b>pairs</b> of electrons, not two atoms.</div>'}</div></div>`}
+function bwire(key,view){const st=S[key],cf=BLD[key],ts=cf.targets(),t=ts[st.ti],m=getMol(key),svg=$('#bsvg'),cell=cf.cell;const rer=()=>{save();show(view,true)};const touch=()=>{bfb[key]='';bok[key]=false};
+ const cycle=(k,d)=>{const n=((m.bonds[k]||0)+d+4)%4;if(d<0&&!(m.bonds[k]))return;if(n)m.bonds[k]=n;else delete m.bonds[k];touch();rer()};
+ const free=(c,r)=>c>=0&&r>=0&&c<cf.cols&&r<cf.rows&&!m.atoms.some(a=>a.c===c&&a.r===r);
+ const place=(el,c,r)=>{if(c==null){const an=st.sel!=null?m.atoms[st.sel]:m.atoms[m.atoms.length-1];if(!an){c=3;r=2}else{const o=[[1,0],[-1,0],[0,1],[0,-1]].map(([dx,dy])=>[an.c+dx,an.r+dy]).find(([x,y])=>free(x,y));if(o)[c,r]=o;else{let f=null;for(const a of m.atoms){f=[[1,0],[-1,0],[0,1],[0,-1]].map(([dx,dy])=>[a.c+dx,a.r+dy]).find(([x,y])=>free(x,y));if(f)break}if(!f){bfb[key]='The workspace is full.';rer();return}[c,r]=f}}}
+  else if(!free(c,r))return;m.atoms.push({el,c,r});if(m.atoms.length===1)st.sel=0;touch();rer()};
+ const removeA=i=>{m.atoms.splice(i,1);const nb={};for(const k in m.bonds){const [a,b]=bpair(k);if(a===i||b===i)continue;nb[bk(a>i?a-1:a,b>i?b-1:b)]=m.bonds[k]}m.bonds=nb;st.sel=null;touch();rer()};
+ const toSvg=ev=>{const pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;return pt.matrixTransform(svg.getScreenCTM().inverse())};
+ let dg=null;
+ svg.addEventListener('pointerdown',ev=>{const g=ev.target.closest('.atm');if(!g)return;ev.preventDefault();const p=toSvg(ev);dg={i:+g.dataset.ai,x:p.x,y:p.y,moved:false};try{svg.setPointerCapture(ev.pointerId)}catch(e){}});
+ svg.addEventListener('pointermove',ev=>{if(!dg||cf.fixed)return;const p=toSvg(ev);if(Math.hypot(p.x-dg.x,p.y-dg.y)>8)dg.moved=true});
+ svg.addEventListener('pointerup',ev=>{if(!dg)return;const d=dg;dg=null;if(d.moved&&!cf.fixed){const p=toSvg(ev),c=Math.floor(p.x/cell),r=Math.floor(p.y/cell);if(free(c,r)){m.atoms[d.i].c=c;m.atoms[d.i].r=r;cleanBonds(m);touch()}rer();return}st.sel=st.sel===d.i?null:d.i;rer()});
+ svg.addEventListener('click',ev=>{const g=ev.target.closest('.bh');if(g)cycle(g.dataset.b,1)});
+ svg.addEventListener('keydown',ev=>{const b=ev.target.closest('.bh'),a=ev.target.closest('.atm');
+  if(b){if(['Enter',' ','+','='].includes(ev.key)){ev.preventDefault();cycle(b.dataset.b,1)}else if(['-','Delete','Backspace'].includes(ev.key)){ev.preventDefault();cycle(b.dataset.b,-1)}}
+  else if(a){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();const i=+a.dataset.ai;st.sel=st.sel===i?null:i;rer()}else if(!cf.fixed&&(ev.key==='Delete'||ev.key==='Backspace')){ev.preventDefault();removeA(+a.dataset.ai)}}});
+ if(!cf.fixed){$$('[data-add]').forEach(b=>{b.onclick=()=>place(b.dataset.add);b.ondragstart=e=>{try{e.dataTransfer.setData('text/plain',b.dataset.add)}catch(x){}}});
+  svg.addEventListener('dragover',e=>e.preventDefault());svg.addEventListener('drop',e=>{e.preventDefault();const el=e.dataTransfer.getData('text/plain');if(!VAL[el])return;const p=toSvg(e);place(el,Math.floor(p.x/cell),Math.floor(p.y/cell))});
+  $('#bDel').onclick=()=>{if(st.sel!=null)removeA(st.sel)}}
+ $('#bClear').onclick=()=>{if(cf.fixed)m.bonds={};else{m.atoms=[];m.bonds={};st.sel=null}touch();rer()};
+ $$('[data-view]').forEach(b=>b.onclick=()=>{st.view=b.dataset.view;rer()});
+ $('#bChk').onclick=()=>{const r=evalMol(m,t);if(r.ok){st.done[t.k]=1;bok[key]=true;bfb[key]=`✓ Correct! ${TN[t.k][1]}: ${bondSummary(m)}${lonePairs(m)?`, ${lonePairs(m)} lone pair${lonePairs(m)>1?'s':''}`:''}.`}else{bok[key]=false;bfb[key]=r.msg}rer()};
+ $$('[data-ti]').forEach(b=>b.onclick=()=>{st.ti=+b.dataset.ti;if(key==='m4'){st.mol={atoms:[],bonds:{}};st.sel=null}touch();rer()});
+ const nx=$('#bNext');if(nx)nx.onclick=()=>{st.ti++;if(key==='m4'){st.mol={atoms:[],bonds:{}};st.sel=null}touch();rer()}}
+
+/* ---------- Module 3: single, double, triple ---------- */
+const M3Q=[{q:'How many shared pairs are in a single bond?',o:[['1',1,'One shared pair = 2 electrons.'],['2',0,'That is a double bond.'],['3',0,'That is a triple bond.']]},
+ {q:'How many shared pairs are in a double bond?',o:[['2',1,'Two shared pairs = 4 electrons.'],['1',0,'That is a single bond.'],['4',0,'A double bond has 2 pairs (4 electrons).']]},
+ {q:'How many shared pairs are in a triple bond?',o:[['3',1,'Three shared pairs = 6 electrons.'],['6',0,'6 is the number of electrons, not pairs.'],['2',0,'That is a double bond.']]},
+ {q:'Which bond type is present in oxygen gas (O₂)?',o:[['Double bond',1,'Each O shares 2 pairs: O=O.'],['Single bond',0,'With one pair, each O has only 7 electrons.'],['Triple bond',0,'Three pairs would give each O too many electrons.']]},
+ {q:'Which bond type is present in nitrogen gas (N₂)?',o:[['Triple bond',1,'Each N needs 3 more electrons: N≡N.'],['Double bond',0,'With 2 pairs, each N has only 7 electrons.'],['Single bond',0,'With 1 pair, each N has only 6 electrons.']]}];
+const m3qOK=()=>M3Q.every((q,i)=>S.m3.q['q'+i]!=null&&q.o[S.m3.q['q'+i]][1]);
+const m3Done=()=>bDoneB('m3')&&m3qOK();
+function m3(){return `<section><div class="shead"><div class="t"><p class="eyebrow">Module 3 · 8 min</p><h2>Single, double, and triple bonds</h2><p>Add shared pairs until every atom has a complete outer shell. A ${T('single bond')} is 1 shared pair, a ${T('double bond')} is 2, and a ${T('triple bond')} is 3.</p></div></div>
+ ${bview('m3')}
+ <div class="grid2" style="margin-top:4px"><div class="card"><h3>Questions</h3>${bDoneB('m3')?M3Q.map((q,i)=>mcHTML('q'+i,q,S.m3.q)).join(''):'<p class="muted">Build O₂, N₂, and H₂O to unlock.</p>'}</div>
+ <div class="note"><b>Bond order</b> is the number of shared pairs between two atoms. At this level, a higher bond order is generally linked to a stronger, shorter bond between the same two kinds of atoms (N≡N is stronger and shorter than N=N or N—N).</div></div></section>`}
+function m3w(){bwire('m3','m3');wireMC($('#views'),S.m3.q,null,()=>show('m3',true))}
+function m4(){return `<section><div class="shead"><div class="t"><p class="eyebrow">Module 4 · 10 min</p><h2>Build molecules and draw Lewis structures</h2><p>Add atoms, then create shared pairs until every atom has a complete outer shell. Switch views to see the same molecule as electron dots, a ${T('Lewis dot structure')}, or a ${T('structural formula')}.</p></div></div>${bview('m4')}</section>`}
+
+/* ---------- Module 5: properties ---------- */
+const MP=[['Oxygen','O₂',-218,'molecular'],['Methane','CH₄',-182,'molecular'],['Carbon dioxide','CO₂',-78,'molecular (sublimes)'],['Water','H₂O',0,'molecular'],['Sugar (sucrose)','C₁₂H₂₂O₁₁',186,'molecular (decomposes)'],['Sodium chloride','NaCl',801,'ionic'],['Quartz','SiO₂',1713,'network covalent'],['Diamond','C',3550,'network covalent']];
+const M5P=[{k:'p1',q:'Predict: which has the higher melting point?',o:[['Sodium chloride (ionic)',1,'Ionic lattice attractions are strong; NaCl melts at 801 °C.'],['Methane (molecular covalent)',0,'Methane melts at −182 °C. The attractions between separate CH₄ molecules are weak.']]},
+ {k:'p2',q:'Predict: which has the higher melting point?',o:[['Quartz, SiO₂ (network covalent)',1,'Melting quartz means breaking covalent bonds in a continuous network: 1713 °C.'],['Water (molecular covalent)',0,'Ice melts at 0 °C. Only attractions between molecules must be overcome.']]}];
+const COND5=[['sugar','Solid sugar',false,'Sugar is made of neutral molecules. No ions or free electrons move, so it does not conduct.'],['water','Pure liquid water',false,'Pure water is neutral molecules and conducts only very slightly. Tap water conducts better because it contains dissolved ions.'],['sulfur','Solid sulfur',false,'Sulfur is made of neutral S₈ molecules, so it does not conduct.'],['salt','Salt (NaCl) solution: ionic, for comparison',true,'Dissolved Na⁺ and Cl⁻ ions move freely and carry charge.']];
+const SORT=[['Water','m'],['Carbon dioxide','m'],['Methane','m'],['Oxygen (O₂)','m'],['Diamond','n'],['Quartz (SiO₂)','n']];
+const M5K={q:'Why do most covalent molecular substances fail to conduct electricity well?',o:[['They have no freely moving charged particles (no mobile ions or electrons).',1,'Neutral molecules cannot carry an electric current.'],['Their molecules are too large to move.',0,'Size is not the issue; charge is.'],['Covalent bonds block electricity.',0,'What matters is whether charged particles can move.'],['They are always solids.',0,'Many are liquids or gases, and they still don’t conduct.']]};
+const m5Done=()=>M5P.every(p=>S.m5.p[p.k]!=null)&&COND5.every(c=>S.m5.rev[c[0]])&&S.m5.sortChk&&SORT.every(([n,k],i)=>S.m5.sort[i]===k)&&S.m5.q!=null&&M5K.o[S.m5.q][1];
+function cond5SVG(c,rev){const [k,,on]=c;let s=`<rect x="20" y="64" width="160" height="70" rx="6" fill="var(--bg2)" stroke="var(--muted)"/><path d="M60,70 V20 H86 M114,20 H140 V70" fill="none" stroke="var(--muted)" stroke-width="2"/><rect x="56" y="70" width="8" height="46" fill="var(--muted)"/><rect x="136" y="70" width="8" height="46" fill="var(--muted)"/><circle cx="100" cy="20" r="13" fill="${rev&&on?'var(--bulb)':'var(--panel)'}" stroke="var(--muted)" stroke-width="2"/>${rev&&on?'<circle cx="100" cy="20" r="22" fill="var(--bulb)" opacity=".25"/>':''}`;
+ const P=[[34,86],[80,120],[100,84],[160,104],[118,112],[44,118],[150,80],[90,100],[126,92],[70,96]];
+ if(k==='salt')P.forEach(([x,y],i)=>{const t=i%2;s+=`<g class="${rev?'mob':''}" style="animation-delay:-${(i*.37).toFixed(2)}s"><circle cx="${x}" cy="${y}" r="${t?5:7}" fill="${t?'var(--cat)':'var(--an)'}"/><text x="${x}" y="${y+3}" text-anchor="middle" font-size="9" font-weight="700" fill="var(--particle-edge)">${t?'+':'−'}</text></g>`});
+ else{const grid=k!=='water';(grid?[...Array(10).keys()].map(i=>[78+(i%5)*13,88+Math.floor(i/5)*20]):P).forEach(([x,y],i)=>{s+=`<g class="${!grid&&rev?'mob':''}" style="animation-delay:-${(i*.4).toFixed(2)}s"><ellipse cx="${x}" cy="${y}" rx="6" ry="4" fill="var(--ele)" opacity=".8"/><circle cx="${x+5}" cy="${y-2}" r="2.5" fill="var(--ele)"/></g>`})}
+ return `<svg viewBox="0 0 200 140" role="img" aria-label="${c[1]} in a circuit${rev?', bulb '+(on?'lit':'off'):''}">${s}</svg>`}
+function m5(){const st=S.m5,predDone=M5P.every(p=>st.p[p.k]!=null),mx=Math.sqrt(3550+273);
+ return `<section><div class="shead"><div class="t"><p class="eyebrow">Module 5 · 5 min</p><h2>Properties of covalent substances</h2><p>Connect the bonding to the properties: melting points, electrical conductivity, and molecular versus ${T('network covalent')} structures.</p></div></div>
+ <div class="grid2"><div class="card"><h3>Investigation A: melting points</h3>${M5P.map(p=>mcHTML(p.k,p,st.p)).join('')}
+  ${predDone?`<div class="stack" style="gap:6px">${MP.map(([n,f,t,ty])=>`<div class="mpbar"><span><b>${n}</b> <span class="muted small">${f}</span></span><div class="tr"><i style="width:${(Math.sqrt(t+273)/mx*100).toFixed(1)}%;background:${ty.startsWith('molecular')?'var(--accent)':ty==='ionic'?'var(--cat)':'var(--an)'}"></i></div><span class="eq small">${t>0?t:t<0?'−'+(-t):'0'} °C</span></div>`).join('')}</div>
+  <div class="keyrow"><span><i style="background:var(--accent)"></i>molecular covalent</span><span><i style="background:var(--cat)"></i>ionic</span><span><i style="background:var(--an)"></i>network covalent</span><span>Bar length uses a square-root scale from absolute zero.</span></div>
+  <p class="note">Many molecular substances melt and boil at low temperatures: melting them only overcomes the weak attractions <b>between</b> molecules, not the covalent bonds inside them. Network covalent solids are the big exception.</p>`:'<p class="muted small">Make both predictions to reveal the data.</p>'}</div>
+ <div class="card"><h3>Investigation C: molecular vs network covalent</h3><svg viewBox="0 0 400 130" style="width:100%;height:auto" role="img" aria-label="Left: separate small molecules. Right: one continuous network of bonded atoms."><text x="100" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">Molecular</text><text x="300" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">Network covalent</text>
+  ${[[40,50],[110,40],[160,80],[60,100],[130,110]].map(([x,y])=>`<line x1="${x-10}" y1="${y}" x2="${x+10}" y2="${y}" stroke="var(--ink)" stroke-width="2"/><circle cx="${x-10}" cy="${y}" r="7" fill="var(--panel2)" stroke="var(--muted)"/><circle cx="${x+10}" cy="${y}" r="7" fill="var(--panel2)" stroke="var(--muted)"/>`).join('')}
+  ${(()=>{let g='';for(let i=0;i<5;i++)for(let j=0;j<4;j++){const x=230+i*35,y=34+j*28;if(i<4)g+=`<line x1="${x}" y1="${y}" x2="${x+35}" y2="${y}" stroke="var(--ink)" stroke-width="2"/>`;if(j<3)g+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${y+28}" stroke="var(--ink)" stroke-width="2"/>`}for(let i=0;i<5;i++)for(let j=0;j<4;j++)g+=`<circle cx="${230+i*35}" cy="${34+j*28}" r="7" fill="var(--panel2)" stroke="var(--muted)"/>`;return g})()}</svg>
+  <p class="small"><b>Molecular:</b> separate molecules; often gases, liquids, or low-melting solids. <b>Network:</b> one huge continuous network of covalent bonds (diamond, quartz); very hard with high melting points.</p>
+  <div class="stack" style="gap:6px">${SORT.map(([n,k],i)=>`<div class="sortrow ${st.sortChk?(st.sort[i]===k?'ok':'no'):''}"><span>${n}</span><select data-sort="${i}" aria-label="${n}: molecular or network"><option value="">Choose…</option><option value="m" ${st.sort[i]==='m'?'selected':''}>Molecular</option><option value="n" ${st.sort[i]==='n'?'selected':''}>Network covalent</option></select></div>`).join('')}</div>
+  <div class="row"><button class="btn sm" id="sortChk">Check sorting</button><span class="fb ${st.sortChk?(SORT.every(([n,k],i)=>st.sort[i]===k)?'ok':'no'):''}">${st.sortChk?(SORT.every(([n,k],i)=>st.sort[i]===k)?'All correct.':'Fix the red rows.'):''}</span></div>
+  <p class="note mis small"><b>Misconception:</b> covalent substances don't always have low melting points. Network covalent solids such as diamond and quartz melt at very high temperatures.</p></div></div>
+ <div class="card"><h3>Investigation B: electrical conductivity</h3><p>Predict whether each conducts electricity well, then reveal.</p>
+  <div class="condgrid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr))">${COND5.map(c=>{const p=st.p['c'+c[0]],r=st.rev[c[0]],ok=r&&(p===1)===c[2];return `<div class="cond ${r?(ok?'ok':'no'):''}"><b>${c[1]}</b>${cond5SVG(c,r)}<label class="fld">Prediction<select data-pr="${c[0]}" ${r?'disabled':''}><option value="">Choose…</option><option value="1" ${p===1?'selected':''}>Conducts well</option><option value="0" ${p===0?'selected':''}>Does not conduct well</option></select></label><button class="btn sm" data-rev="${c[0]}" ${p==null||r?'disabled':''}>Reveal</button>${r?`<p class="fb ${ok?'ok':'no'}">${ok?'Your prediction was right.':'Not what you predicted.'}</p><p class="small">${c[3]}</p>`:''}</div>`}).join('')}</div>
+  <p class="small muted">There are exceptions: graphite (a network form of carbon) conducts, and some covalent substances, such as HCl, form ions when they dissolve in water.</p></div>
+ <div class="card"><h3>Knowledge check</h3>${mcHTML('k',M5K,{k:st.q})}</div></section>`}
+function m5w(){const st=S.m5;
+ $$('[data-mc]').forEach(fs=>{const key=fs.dataset.mc;$$('input',fs).forEach(r=>r.onchange=()=>{if(key==='k')st.q=+r.value;else st.p[key]=+r.value;save();show('m5',true)})});
+ $$('[data-pr]').forEach(s=>s.onchange=()=>{st.p['c'+s.dataset.pr]=s.value===''?null:+s.value;save();show('m5',true)});
+ $$('[data-rev]').forEach(b=>b.onclick=()=>{st.rev[b.dataset.rev]=1;save();show('m5',true)});
+ $$('[data-sort]').forEach(s=>s.onchange=()=>{st.sort[+s.dataset.sort]=s.value;st.sortChk=false;save()});
+ $('#sortChk').onclick=()=>{st.sortChk=true;save();show('m5',true)}}
+
+/* ---------- Module 6: detective challenge ---------- */
+const H2Ow=(bonds,nbo)=>({atoms:MOLS.H2O.atoms,bonds,nbo});
+const LEW6=[H2Ow({'0-1':1,'1-2':1},null),H2Ow({'0-1':1,'1-2':1},{1:0}),H2Ow({'0-1':2,'1-2':2},{0:0,1:0,2:0}),H2Ow({'0-1':1,'1-2':1},{1:2})];
+const DQ=[{t:'mc',q:'What is a covalent bond?',o:['A shared pair of electrons between atoms','A transfer of electrons from a metal to a nonmetal','The attraction between oppositely charged ions','A sea of free-moving electrons'],a:0,h:'Think “co-” = together.',x:'A covalent bond is a pair of electrons shared by two atoms. Transfer and ion attraction describe ionic bonding.'},
+ {t:'mc',q:'Which types of elements most commonly form covalent bonds with each other?',o:['Nonmetals','Metals','A metal and a nonmetal','Noble gases'],a:0,h:'Which elements tend to attract electrons rather than lose them?',x:'Nonmetal atoms share electrons. A metal with a nonmetal usually forms an ionic compound.'},
+ {t:'n',q:'How many shared electron pairs are in a double bond?',a:'2',h:'“Double” refers to pairs.',x:'A double bond is 2 shared pairs (4 electrons).'},
+ {t:'mc',q:'What type of bond is found in N₂?',o:['Triple bond','Double bond','Single bond','Ionic bond'],a:0,h:'Each N has 5 valence electrons and needs 3 more.',x:'N≡N: three shared pairs give each nitrogen an octet.'},
+ {t:'mc',q:'What type of bond is found in O₂?',o:['Double bond','Single bond','Triple bond','Ionic bond'],a:0,h:'Each O has 6 valence electrons and needs 2 more.',x:'O=O: two shared pairs give each oxygen an octet.'},
+ {t:'lew',q:'Which is the correct Lewis structure of H₂O?',a:0,h:'Count the electrons around oxygen: it should total 8.',x:'Water has two single bonds and two lone pairs on oxygen: 2 + 2 + 4 = 8 electrons around O.'},
+ {t:'n',q:'How many covalent bonds does carbon form in CH₄?',a:'4',h:'Carbon has 4 valence electrons.',x:'Carbon forms 4 single bonds, one to each hydrogen.'},
+ {t:'f',q:'Write the molecular formula of a molecule with one carbon atom and two oxygen atoms.',a:'CO2',h:'Write the symbols, then a subscript for any atom that appears more than once.',x:'One C and two O atoms: CO₂.'},
+ {t:'mc',q:'Why do most molecular covalent substances not conduct electricity well?',o:['They lack freely moving charged particles.','Their bonds are too strong.','They are always gases.','Their electrons are destroyed when bonds form.'],a:0,h:'What has to move to carry an electric current?',x:'Neutral molecules have no mobile ions or free electrons to carry charge.'},
+ {t:'mc',q:'Which statement best compares ionic and covalent bonding?',o:['Ionic: electrons are transferred and ions attract. Covalent: electrons are shared between atoms.','Ionic: electrons are shared. Covalent: electrons are transferred.','Both involve sharing electrons equally.','Both involve only metal atoms.'],a:0,h:'Transfer vs. share.',x:'Ionic bonding = transfer + electrostatic attraction between ions; covalent bonding = shared pairs between (usually nonmetal) atoms.'}];
+function dOK(i,v){const q=DQ[i];if(v==null||v==='')return false;if(q.t==='mc'||q.t==='lew')return +v===q.a;if(q.t==='n')return new RegExp('^('+q.a+'|'+({2:'two',4:'four'}[q.a])+')$','i').test(String(v).trim());return fromSub(v)===q.a}
+const mastery=c=>c>=9?'Mastery':c>=7?'Proficient':c>=5?'Approaching':'Developing';
+function m6(){const st=S.m6,res=st.res,sub=st.sub;
+ const cards=DQ.map((q,i)=>{const v=st.a[i],lock=res&&res[i],showR=sub&&res,dis=sub||lock?'disabled':'';const cls=showR?(res[i]?'ok':'no'):'';
+  let inp;if(q.t==='mc')inp=sshuf(q.o.length,'d'+i).map(j=>`<label class="opt"><input type="radio" name="dq${i}" data-dq="${i}" value="${j}" ${String(v)===String(j)?'checked':''} ${dis}><span>${q.o[j]}</span></label>`).join('');
+  else if(q.t==='lew')inp=`<div class="optsvg">${sshuf(4,'lw').map(j=>{const L=LEW6[j];return `<label><input type="radio" name="dq${i}" data-dq="${i}" value="${j}" ${String(v)===String(j)?'checked':''} ${dis} aria-label="Option ${'ABCD'[sshuf(4,'lw').indexOf(j)]}">${molSVG({atoms:L.atoms,bonds:L.bonds},'lewis',54,{nbo:L.nbo,label:'Lewis structure option'})}</label>`}).join('')}</div>`;
+  else inp=`<label class="fld" style="max-width:240px">${q.t==='f'?'Formula':'Answer'}<input data-dq="${i}" autocomplete="off" spellcheck="false" value="${esc(v||'')}" ${dis} aria-label="Answer to challenge ${i+1}"></label>`;
+  return `<div class="fq ${cls}"><div class="qh"><span class="qn">Challenge ${i+1}</span>${showR?`<span class="badge ${res[i]?'ok':'no'}">${res[i]?'correct':'missed'}</span>`:''}</div><p>${q.q}</p>${inp}
+   ${!sub&&!lock&&S.level<=2?(st.hint[i]?`<p class="hint"><b>Hint:</b> ${q.h}</p>`:`<button class="btn ghost sm" data-dh="${i}">Hint</button>`):''}${showR&&!res[i]?`<p class="exp">${q.x}</p>`:''}</div>`}).join('');
+ const c=res?res.filter(Boolean).length:0;
+ return `<section><div class="shead"><div class="t"><p class="eyebrow">Module 6 · 10 min</p><h2>Covalent Bonding Detective: Build the Molecule!</h2><p>Ten Regents-style challenges. Answer them all, then submit. Answers are revealed only after you submit.</p></div></div>
+ ${sub&&res?`<div class="card"><div class="row" style="justify-content:space-between"><div><p class="scoreline">${c}/10 · ${c*10}%</p><p><b>${mastery(c)}</b>${st.first!=null&&st.first!==c?` · first try ${st.first}/10`:''}</p></div>${c<10?'<button class="btn" id="retry">Retry missed questions</button>':''}</div></div>`:''}
+ <div class="stack">${cards}</div>
+ ${!sub?`<div class="row"><button class="btn" id="dSubmit">Submit answers</button><span class="fb no" id="dMsg"></span></div>`:''}
+ ${sub&&res?`<div class="card"><h3>Results summary</h3><label class="fld" style="max-width:320px">Your name<input id="nameIn" value="${esc(S.name)}" autocomplete="off"></label><textarea id="report" readonly aria-label="Results summary">${esc(report())}</textarea><div class="row"><button class="btn ghost" id="copyR">Copy summary</button><span class="small" id="copyMsg" aria-live="polite"></span></div></div>`:''}</section>`}
+function report(){const st=S.m6,res=st.res||[],c=res.filter(Boolean).length;const L=['','Beginning','Developing','Approaching','Proficient'][S.level];
+ return `Covalent Bonding Lab: results\nName: ${S.name||'(not entered)'}\nClass mode: ${S.mode} minutes · Level: ${L}\n\nModules\n${visMods().filter(m=>m[0]!=='m6').map(([k,t])=>`${t}: ${DONE[k]()?'complete':'not yet'}`).join('\n')}\n\nDetective challenge: ${c}/10 (${c*10}%) · ${mastery(c)}${st.first!=null?` · first try ${st.first}/10`:''}\nMissed: ${res.map((r,i)=>r?null:i+1).filter(Boolean).join(', ')||'none'}\n\nMolecules built: ${BLD.m4.targets().filter(t=>S.m4.done[t.k]).map(t=>TN[t.k][1]).join(', ')||'none'}`}
+function m6w(){const st=S.m6;
+ $$('[data-dq]').forEach(i=>{const h=()=>{st.a[i.dataset.dq]=i.type==='radio'?+i.value:i.value;save()};i.onchange=h;if(i.type!=='radio')i.oninput=h});
+ $$('[data-dh]').forEach(b=>b.onclick=()=>{st.hint[b.dataset.dh]=1;save();show('m6',true)});
+ const sb=$('#dSubmit');if(sb)sb.onclick=()=>{const miss=DQ.map((q,i)=>st.a[i]==null||st.a[i]===''?i+1:null).filter(Boolean);if(miss.length){$('#dMsg').textContent='Answer every challenge first (missing: '+miss.join(', ')+').';return}
+  st.res=DQ.map((q,i)=>dOK(i,st.a[i]));if(st.first==null)st.first=st.res.filter(Boolean).length;st.sub=true;save();show('m6',true)};
+ const rt=$('#retry');if(rt)rt.onclick=()=>{st.res.forEach((r,i)=>{if(!r)delete st.a[i]});st.sub=false;save();show('m6',true)};
+ const ni=$('#nameIn');if(ni)ni.oninput=()=>{S.name=ni.value;save();$('#report').value=report()};
+ const cp=$('#copyR');if(cp)cp.onclick=()=>{const tx=$('#report'),ok=()=>$('#copyMsg').textContent='Copied.',bad=()=>{tx.focus();tx.select();$('#copyMsg').textContent='Press Ctrl+C (⌘C) to copy.'};try{navigator.clipboard.writeText(tx.value).then(ok,bad)}catch(e){bad()}}}
+
+/* ---------- Extension: polarity ---------- */
+const EN={H:2.2,Cl:3.2,O:3.4};
+const PX={H2:{a:['H','H'],t:'H₂: both atoms are hydrogen (2.2 and 2.2). The electronegativity difference is 0, so the pair is shared equally: a nonpolar covalent bond.'},HCl:{a:['H','Cl'],t:'HCl: chlorine (3.2) attracts the shared pair more strongly than hydrogen (2.2). The pair is shared unequally: a polar covalent bond. Cl is slightly negative (δ−) and H slightly positive (δ+).'},H2O:{a:['H','O','H'],t:'H₂O: oxygen (3.4) pulls each shared pair away from hydrogen (2.2), so both O–H bonds are polar. (Water is actually bent; it is drawn flat here.)'}};
+const MXQ=[{q:'In which molecule are the electrons shared equally?',o:[['H₂',1,'Two identical atoms attract the pair equally.'],['HCl',0,'Cl attracts the pair more strongly.'],['H₂O',0,'O attracts each pair more strongly than H.']]},{q:'In HCl, the shared pair is pulled closer to which atom?',o:[['Chlorine, because it has the higher electronegativity',1,'3.2 > 2.2 (Reference Table S).'],['Hydrogen, because it is smaller',0,'Size is not the deciding factor here; electronegativity is.'],['Neither; it is shared equally',0,'Different atoms usually attract the pair differently.']]}];
+const mxDone=()=>MXQ.every((q,i)=>S.mx.q['q'+i]!=null&&q.o[S.mx.q['q'+i]][1]);
+function polSVG(k){const at=PX[k].a,n=at.length,gap=170,x0=350-gap*(n-1)/2;let s='';
+ for(let i=0;i<n-1;i++){const A=at[i],B=at[i+1],xa=x0+i*gap,xb=xa+gap,d=EN[B]-EN[A],f=.5+clamp(d/1.2,-1,1)*.3,px=lerp(xa,xb,f);
+  s+=`<defs><linearGradient id="pg${i}" x1="0" x2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity="${f1(.15+(1-f)*.3)}"/><stop offset="1" stop-color="var(--accent)" stop-opacity="${f1(.15+f*.3)}"/></linearGradient></defs><ellipse cx="${(xa+xb)/2}" cy="110" rx="${gap/2+30}" ry="52" fill="url(#pg${i})"/>`;
+  s+=`<circle cx="${f1(px-6)}" cy="110" r="6" fill="var(--ele)" stroke="var(--particle-edge)"/><circle cx="${f1(px+6)}" cy="110" r="6" fill="var(--ele)" stroke="var(--particle-edge)"/>`}
+ at.forEach((a,i)=>{const x=x0+i*gap,nb=EN[a]>2.5;s+=`<circle cx="${x}" cy="110" r="30" fill="var(--panel2)" stroke="var(--muted)"/><text x="${x}" y="120" text-anchor="middle" font-size="28" font-weight="700" fill="var(--ink)">${a}</text><text x="${x}" y="180" text-anchor="middle" font-size="13" fill="var(--muted)">EN ${EN[a]}</text>`;
+  if(k!=='H2')s+=`<text x="${x}" y="58" text-anchor="middle" font-size="18" font-weight="700" fill="${nb?'var(--an)':'var(--cat)'}">${nb?'δ−':'δ+'}</text>`});
+ return s}
+function mx(){const st=S.mx;st.seen[st.sel]=1;return `<section><div class="shead"><div class="t"><p class="eyebrow">Optional extension · 5 min</p><h2>Introduction to polarity</h2><p>Electrons are not always shared equally. The atom with the higher electronegativity (Reference Table S) pulls the shared pair closer, making a polar covalent bond.</p></div></div>
+ <div class="wide"><div class="card"><div class="chips" role="group" aria-label="Choose a molecule">${Object.keys(PX).map(k=>`<button data-px="${k}" aria-pressed="${k===st.sel}">${TN[k][1]}</button>`).join('')}</div>
+  <div class="stage"><svg class="big" viewBox="0 0 700 200" role="img" aria-label="${PX[st.sel].t}">${polSVG(st.sel)}</svg></div><p class="note">${PX[st.sel].t}</p></div>
+ <div class="card"><h3>Check</h3>${MXQ.map((q,i)=>mcHTML('q'+i,q,st.q)).join('')}</div></div></section>`}
+function mxw(){$$('[data-px]').forEach(b=>b.onclick=()=>{S.mx.sel=b.dataset.px;save();show('mx',true)});wireMC($('#views'),S.mx.q,null,()=>show('mx',true))}
+
+/* ---------- chrome ---------- */
+const MODS=[['m1','Valence electrons','5'],['m2','Electron sharing','7'],['m3','Single, double, triple','8'],['m4','Build molecules','10'],['m5','Covalent properties','5'],['m6','Detective challenge','10'],['mx','Polarity','+5 optional']];
+const DONE={m1:m1Done,m2:m2Done,m3:m3Done,m4:()=>bDoneB('m4'),m5:m5Done,m6:()=>!!(S.m6.sub&&S.m6.res),mx:mxDone};
+const VIEWS={m1:[m1,m1w],m2:[m2,m2w],m3:[m3,m3w],m4:[m4,()=>bwire('m4','m4')],m5:[m5,m5w],m6:[m6,m6w],mx:[mx,mxw]};
+const visMods=()=>MODS.filter(m=>m[0]!=='mx'||S.mode===45);
+function refresh(){const vm=visMods();$('#rail').innerHTML=vm.map(([k,t,m],i)=>`<button data-go="${k}" aria-current="${S.view===k}" class="${DONE[k]()?'done':''}"><span class="n">${k==='mx'?'Extension':'Module '+(i+1)} · ${m} min${DONE[k]()?' ✓':''}</span><span class="t">${t}</span></button>`).join('');
+ const core=vm.filter(m=>m[0]!=='mx'),d=core.filter(([k])=>DONE[k]()).length;$('#progress').innerHTML=`<span class="lbl">Progress</span><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${core.length}" aria-valuenow="${d}" aria-label="Modules complete"><i style="width:${d/core.length*100}%"></i></div><span class="lbl">${d} of ${core.length} modules · ${S.mode}-minute plan</span>`}
+function show(k,keep){if(!VIEWS[k]||(k==='mx'&&S.mode!==45))k='m1';if(S.view!==k)TICK=null;try{speechSynthesis.cancel()}catch(e){}const y=scrollY,ae=document.activeElement,fk=ae&&ae.getAttribute&&ae.getAttribute('data-key');S.view=k;save();$('#views').innerHTML=VIEWS[k][0]();VIEWS[k][1]();refresh();if(keep)scrollTo(0,y);if(fk){const el=$(`#views [data-key="${fk}"]`);if(el)el.focus()}}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){show(g.dataset.go);return}
+ const h=e.target.closest('[data-hint]');if(h){const p=$('#h-'+h.dataset.hint);if(p){p.hidden=!p.hidden;h.setAttribute('aria-expanded',String(!p.hidden));h.textContent=p.hidden?'Show hint':'Hide hint'}return}
+ const tm=e.target.closest('[data-term]');$$('.tip').forEach(x=>x.remove());if(tm){const d=document.createElement('div');d.className='tip';d.setAttribute('role','tooltip');d.textContent=GDEF[tm.dataset.term]||'';document.body.appendChild(d);const b=tm.getBoundingClientRect();d.style.left=Math.max(8,Math.min(innerWidth-296,b.left+scrollX))+'px';d.style.top=(b.bottom+scrollY+6)+'px'}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$$('.tip').forEach(x=>x.remove())});
+$('#modeSel').value=String(S.mode);$('#modeSel').onchange=e=>{S.mode=+e.target.value;save();show(S.view)};
+$('#lvlSel').value=String(S.level);$('#lvlSel').onchange=e=>{S.level=+e.target.value;save();show(S.view,true)};
+$('#glossBtn').onclick=()=>toggleGloss($('#gloss').hidden);
+if(!('speechSynthesis' in window))$('#readBtn').hidden=true;
+$('#readBtn').onclick=()=>{try{speechSynthesis.cancel();const t=$('#views .shead .t');if(t)speechSynthesis.speak(new SpeechSynthesisUtterance(t.textContent.replace(/\s+/g,' ')))}catch(e){}};
+const applyMotion=()=>{document.body.classList.toggle('still',S.still);$('#motionBtn').setAttribute('aria-pressed',String(S.still));$('#motionBtn').textContent='Reduce motion: '+(S.still?'on':'off')};
+$('#motionBtn').onclick=()=>{S.still=!S.still;save();applyMotion();if(still()&&TICK){TICK=null;show(S.view,true)}};
+const hostTheme=document.documentElement.getAttribute('data-theme');
+const THEMES=['auto','light','dark'],TNAME={auto:'Auto',light:'Light',dark:'Dark'};
+let themePref='auto';try{const tp=localStorage.getItem('theme-pref');if(THEMES.includes(tp))themePref=tp}catch(e){}
+const applyTheme=()=>{const r=document.documentElement;if(themePref==='auto'){if(hostTheme!==null)r.setAttribute('data-theme',hostTheme);else r.removeAttribute('data-theme')}else r.setAttribute('data-theme',themePref);
+  const nx=THEMES[(THEMES.indexOf(themePref)+1)%3],b=$('#themeBtn');b.textContent='Theme: '+TNAME[themePref];
+  b.setAttribute('aria-label','Color theme: '+TNAME[themePref]+(themePref==='auto'?' (follows system setting)':'')+'. Activate to switch to '+TNAME[nx]+'.')};
+$('#themeBtn').onclick=()=>{themePref=THEMES[(THEMES.indexOf(themePref)+1)%3];try{localStorage.setItem('theme-pref',themePref)}catch(e){}applyTheme()};
+let last=0;function frame(now){const dt=last?Math.min(.05,(now-last)/1000):0;last=now;if(TICK)TICK(dt);requestAnimationFrame(frame)}
+applyTheme();applyMotion();show(location.hash.slice(1)||S.view);requestAnimationFrame(frame);
+})();
+</script>
+
+</body>
+</html>
