@@ -1,6 +1,6 @@
-# Covalent Bonding Lab: Share Electrons and Build Molecules
+# Covalent Bonding Lesson: Share Electrons and Build Molecules
 
-An interactive 30–45 minute lab for 10th-grade New York State Regents Chemistry (NYSSLS HS-PS1-1, HS-PS1-2). It is the companion to the Ionic Bonding Lab. Students do the work themselves: they share electrons, build molecules, switch between Lewis and structural views, and test the properties of covalent substances.
+An interactive 30–45 minute lab for 10th-grade New York State Regents Chemistry (NYSSLS HS-PS1-1, HS-PS1-2). It is the companion to the Ionic Bonding Lesson. Students do the work themselves: they share electrons, build molecules, switch between Lewis and structural views, and test the properties of covalent substances.
 
 **Format:** one self-contained `index.html`, no install or sign-in. It works on Chromebooks and phones.
 
